@@ -67,18 +67,31 @@ def mostrar_mensaje():
 # ---------------------------------------------------------------------------
 # Formatos para mostrar
 # ---------------------------------------------------------------------------
+# IMPORTANTE: Python escribe los números en formato de EE. UU.:
+#     f"{2610000:,}"  -> "2,610,000"   (comas para los miles)
+#     f"{44.2:.1f}"   -> "44.2"        (punto decimal)
+# En Chile es al revés ($2.610.000 y 44,2 %). Por eso estas dos funciones cambian
+# comas por puntos (o el punto por coma) con .replace. TODA la app usa solo estas
+# dos funciones para mostrar dinero y porcentajes.
+
 def formato_pesos(valor):
     """2610000 -> "$2.610.000" (formato chileno).
 
-    f"{numero:,}" separa los miles con comas; luego se cambian las comas por puntos.
+    f"{numero:,}" separa los miles con COMAS ("2,610,000"); luego se cambian las comas por puntos.
     """
     texto = f"{round(valor):,}"
     return "$" + texto.replace(",", ".")
 
 
-def formato_porcentaje(proporcion):
-    """0.442 -> "44,2 %". f"{x:.1f}" deja 1 decimal; luego el punto decimal pasa a coma."""
-    texto = f"{proporcion * 100:.1f}"
+def formato_porcentaje(proporcion, decimales=1):
+    """0.442 -> "44,2 %"; con decimales=0: 0.6 -> "60 %" (formato chileno).
+
+    f"{x:.1f}" deja 1 decimal con PUNTO ("44.2"); luego el punto se cambia por coma.
+    """
+    if decimales == 0:
+        texto = f"{proporcion * 100:.0f}"
+    else:
+        texto = f"{proporcion * 100:.1f}"
     return texto.replace(".", ",") + " %"
 
 

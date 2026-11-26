@@ -73,7 +73,7 @@ RESERVAS_SIMULADAS = [
 ]
 
 
-def cargar_datos_simulados(ruta=configuracion.RUTA_BASE_DATOS):
+def cargar_datos_simulados(ruta=None):
     """Carga RESERVAS_SIMULADAS si la tabla está vacía.
 
     Al final aplica dos cambios de estado más:

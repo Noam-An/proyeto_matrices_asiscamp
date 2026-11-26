@@ -150,6 +150,19 @@ Texto propuesto para la Etapa 3:
 
 **Sigue pendiente:** qué ocurre con la clasificación y el historial cuando se cancela una reserva confirmada.
 
+**Ejemplo real del prototipo (datos simulados, para la Etapa 3): Martina Soto Bravo, teléfono +56912345611**
+
+| N° | Unidad | Fechas | Al confirmar | Después |
+|---|---|---|---|---|
+| 9 | Q-02 | 2 ene 2027, 1 jornada | c = 0 (nueva: primera confirmada) | Sigue confirmada |
+| 36 | Q-02 | 30 ene 2027, 1 jornada | c = 1 (recurrente: ya existía la N° 9) | Se **cancela** |
+
+Resultado en la app: la N° 36 queda en la tabla con `tipo_cliente = 1`, pero como está cancelada no entra en R. En la página Clientes, Martina aparece como **Nuevo**, porque la clasificación del cliente solo mira sus reservas confirmadas. ¿Es correcto? Martina sí volvió a reservar, aunque después canceló. La regla no lo define.
+
+El caso inverso también está abierto: si se hubiera cancelado la N° 9 y no la N° 36, la N° 36 seguiría con c = 1 aunque la reserva que la hacía recurrente ya no exista.
+
+> Nota: el prototipo no recalcula nada al cancelar; solo aplica la regla decidida. Este ejemplo se presenta en la retrospectiva para decidir el caso de cancelación.
+
 **Estado:** Pendiente de revisión (regla de clasificación decidida; casos de cancelación abiertos).
 
 ### O-02. Vencimiento de reservas pendientes
@@ -648,11 +661,37 @@ Con el entorno virtual activado:
 ```bash
 python datos_simulados.py          # Crea datos/asiscamp.db con 36 reservas simuladas (solo si está vacía)
 streamlit run app.py               # Abre la aplicación en el navegador (http://localhost:8501)
+python -m pruebas.todas            # Ejecuta TODAS las pruebas (las tres de abajo)
 python -m pruebas.prueba_modelo    # Pruebas del modelo (caso I = 70.000, disponibilidad, indicadores)
 python -m pruebas.prueba_reservas  # Pruebas de reservas, estados, clientes y SQLite (usa una base aparte)
+python -m pruebas.prueba_interfaz  # Pruebas de la interfaz con AppTest y de los formatos (usa una base aparte)
 ```
 
 Para detener la app: `Ctrl + C` en la terminal. Las pruebas imprimen `OK` por cada caso y terminan con «Todas las pruebas pasaron.» Para volver a los datos simulados desde cero: borrar `datos/asiscamp.db` y ejecutar de nuevo `python datos_simulados.py`.
+
+### 10.1. Qué cubre cada prueba (Fase 6)
+
+Lista de pruebas del plan de desarrollo y la prueba automática que la cubre. Archivos: `M` = `pruebas/prueba_modelo.py`, `R` = `pruebas/prueba_reservas.py`, `I` = `pruebas/prueba_interfaz.py`.
+
+| Caso del plan | Prueba que lo cubre |
+|---|---|
+| Reservas válidas | `R` `prueba_reserva_valida_y_conflicto` · `I` `prueba_registrar_y_conflicto_desde_la_interfaz` |
+| Conflictos de disponibilidad | `M` `prueba_disponibilidad_ejemplo_etapa_2` · `R` `prueba_reserva_valida_y_conflicto` · `I` `prueba_registrar_y_conflicto_desde_la_interfaz` |
+| Reservas fuera de la temporada (y datos inválidos) | `R` `prueba_validaciones` (llegada antes/después de la temporada, a + k − 1 > n, k = 0, unidad inexistente, teléfono, nombre, estado) |
+| Reservas pendientes | `M` `prueba_pendiente_bloquea` · `R` `prueba_pendiente_bloquea_y_tipo_null` |
+| Confirmaciones | `R` `prueba_confirmar_y_cancelar` · `I` `prueba_confirmar_y_cancelar_desde_la_interfaz` |
+| Confirmar una pendiente que ya no es válida (se rechaza sin modificar nada) | `R` `prueba_confirmar_pendiente_que_ya_no_es_valida` |
+| Cancelaciones (y que una cancelada no cambie más ni se borre) | `R` `prueba_confirmar_y_cancelar` · `R` `prueba_cancelada_no_borra_otra_reserva` · `I` `prueba_confirmar_y_cancelar_desde_la_interfaz` |
+| Clasificación nuevo / recurrente | `R` `prueba_clasificacion_recurrente` · `R` `prueba_lista_de_clientes` |
+| Pendiente creada antes, confirmada después de otra del mismo teléfono (recurrente) | `R` `prueba_pendiente_antigua_confirmada_despues` · `R` `prueba_datos_simulados` (Lucas Araya) |
+| Cálculos matriciales (caso de la Etapa 2: I = 70.000) | `M` `prueba_construir_M_del_caso_de_validacion` · `prueba_ocupacion_diaria` · `prueba_ocupacion_por_sitio` · `prueba_ingreso_estimado` · `prueba_dimensiones_incorrectas` |
+| Indicadores, incluida la noche sin ocupación («Sin datos») | `M` `prueba_recurrentes_y_nuevos` · `prueba_noche_sin_datos` · `I` `prueba_panel_muestra_indicadores_del_modelo` · `prueba_reportes_sin_datos` |
+| Persistencia: cerrar y abrir conserva las reservas; matrices = tabla | `R` `prueba_reconstruccion_coincide_con_la_tabla` · `prueba_transiciones_igual_a_reconstruir` · `I` `prueba_persistencia_al_reabrir` |
+| Propiedades r_ij ≤ m_ij y m_ij + p_ij ≤ 1 (O-08) | `M` `prueba_transicion_pendiente_a_confirmada` · `R` `prueba_reconstruccion_coincide_con_la_tabla` · `prueba_datos_simulados` |
+
+Pruebas adicionales (no estaban en la lista): numeración desde 1 → desde 0, teléfono con y sin `+56`, nombre con apóstrofo (consultas con `?`), matriz de números de reserva del calendario, que las 6 páginas carguen sin errores y el formato chileno (`$2.610.000`, `44,2 %`).
+
+**Total: 13 pruebas del modelo, 17 de reservas y 7 de la interfaz.** Las de reservas e interfaz usan bases de datos de prueba aparte (`datos/prueba_*.db`), que se borran al terminar; la base real no se modifica.
 
 ## 11. Ejemplos de uso
 
@@ -679,6 +718,8 @@ Este caso se convierte en una prueba automática con `assert` (Fase 3).
 
 **Ejemplo de clasificación (O-01):** A se crea pendiente con el teléfono X; luego B se crea confirmada con el mismo teléfono (B = nuevo); al confirmar A, ya existe otra confirmada con X, así que A = recurrente.
 
+**Demostración en vivo:** ver [docs/guion_demo.md](docs/guion_demo.md): seis pasos (registrar, conflicto, confirmar, cancelar, reportes y persistencia) con los valores exactos que deben aparecer en pantalla.
+
 *Las capturas de pantalla se agregan en la Fase 7.*
 
 ## 12. Limitaciones y mejoras pendientes
@@ -693,5 +734,6 @@ Este caso se convierte en una prueba automática con `assert` (Fase 3).
 - Solo se aceptan teléfonos chilenos de 9 dígitos (con o sin `+56`), guardados como `+56XXXXXXXXX` (ver O-21).
 - La app está pensada para un solo administrador y una sola pestaña abierta (ver O-22).
 - Mejoras futuras que aparecen en los mockups pero quedan fuera del alcance (O-26): inicio de sesión y perfil, notificaciones, actividad reciente y movimientos del día, exportar CSV o reportes, ticket promedio e indicadores separados por tipo de unidad.
+- «Total estimado» por reserva (aparece en el mockup de Registrar reserva): tendría base en el modelo, porque es el aporte de esa reserva a I (tᵢ · Σ f_j sobre sus noches). Pero debería mostrarse **solo en las confirmadas**: en una pendiente se confundiría con un ingreso, y el dueño del camping dijo que las pendientes no las cuenta como ingreso.
 - La fecha de inicio de la temporada no debe cambiarse con reservas cargadas (ver O-19).
 - Las observaciones de la sección 4 (O-01 a O-27) quedan pendientes para la retrospectiva de la Etapa 3.

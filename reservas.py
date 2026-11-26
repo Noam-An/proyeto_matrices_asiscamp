@@ -115,7 +115,7 @@ def matriz_numeros_reserva(lista_reservas, s, n):
     return numeros
 
 
-def cargar_matrices(ruta=configuracion.RUTA_BASE_DATOS):
+def cargar_matrices(ruta=None):
     """Lee la tabla y reconstruye las matrices. Se usa al abrir la app y antes de validar (O-22).
 
     Devuelve: la lista de reservas, M, P y R.
@@ -180,7 +180,7 @@ def mensaje_conflicto(sitio, noches_conflicto):
 # Operaciones: crear, confirmar y cancelar
 # ---------------------------------------------------------------------------
 def crear_reserva(nombre, telefono, sitio, fecha_llegada, noches, personas, estado,
-                  ruta=configuracion.RUTA_BASE_DATOS):
+                  ruta=None):
     """Registra una reserva nueva (confirmada o pendiente).
 
     Pasos: validar datos -> releer la tabla (O-22) -> revisar disponibilidad
@@ -224,7 +224,7 @@ def crear_reserva(nombre, telefono, sitio, fecha_llegada, noches, personas, esta
     return True, [texto], id_reserva
 
 
-def confirmar_reserva(id_reserva, ruta=configuracion.RUTA_BASE_DATOS):
+def confirmar_reserva(id_reserva, ruta=None):
     """Pendiente -> confirmada.
 
     Antes de confirmar verifica que (1) siga «pendiente» en la tabla y (2) sus noches no se
@@ -260,7 +260,7 @@ def confirmar_reserva(id_reserva, ruta=configuracion.RUTA_BASE_DATOS):
     return True, ["Reserva N° " + str(id_reserva) + " confirmada. Cliente " + tipo + "."]
 
 
-def cancelar_reserva(id_reserva, ruta=configuracion.RUTA_BASE_DATOS):
+def cancelar_reserva(id_reserva, ruta=None):
     """Pendiente o confirmada -> cancelada. La reserva queda en la tabla (sin DELETE).
 
     Una reserva cancelada no cambia de estado otra vez.

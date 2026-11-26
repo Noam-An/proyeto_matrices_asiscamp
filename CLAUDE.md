@@ -21,7 +21,9 @@ Stack: Python + NumPy + Streamlit + SQLite. Ver `README.md` y `docs/fase1_planif
 - **Antes de validar una reserva nueva, volver a leer la tabla** y reconstruir M y P (O-22).
 - **Parámetros del camping en `configuracion.py`** (fecha de inicio, unidades, t, f), no en la base de datos.
 - **Teléfono**: obligatorio, 9 dígitos (se acepta también con `+56` adelante), guardado como `+56XXXXXXXXX` (O-21). **Tipo de cliente c**: se calcula una vez al confirmar y se guarda en `tipo_cliente` (O-01).
-- Pruebas: `python -m pruebas.prueba_modelo` desde la carpeta del proyecto, con el entorno virtual activado.
+- **Ruta de la base**: las funciones reciben `ruta=None` y `base_datos.conectar()` la resuelve con `configuracion.RUTA_BASE_DATOS` al llamarse. Nunca escribir `ruta=configuracion.RUTA_BASE_DATOS` como valor por defecto (se fija al importar y las pruebas terminarían escribiendo en la base real).
+- **Formatos**: dinero y porcentajes solo con `estado_app.formato_pesos()` y `estado_app.formato_porcentaje()` (cambian comas y puntos al formato chileno).
+- Pruebas: `python -m pruebas.todas` desde la carpeta del proyecto, con el entorno virtual activado. Usan bases aparte (`datos/prueba_*.db`); la real no se toca. Cobertura en README, sección 10.1.
 
 ## Diseño de la interfaz
 

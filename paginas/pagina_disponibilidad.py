@@ -67,7 +67,7 @@ for i in filas_visibles:
             fila.append(str(numeros[i, j]))                  # N° de la reserva
         else:
             fila.append("")
-    fila.append(f"{u[i] * 100:.0f}%")                        # columna u(i), sin decimales
+    fila.append(estado_app.formato_porcentaje(u[i], decimales=0))     # columna u(i)
     valores.append(fila)
     # "‑" es un guion que no se corta: así "S-01" no se parte en dos líneas.
     nombres_filas.append(configuracion.NOMBRES_SITIOS[i].replace("-", "‑"))
@@ -106,8 +106,9 @@ with st.container(border=True):
     o = indicadores.ocupacion_diaria(M)
     textos_o = []
     for j in range(n):
-        textos_o.append(f"{o[j] * 100:.0f}%")
-    tabla_o = pd.DataFrame([textos_o + [f"{indicadores.ocupacion_temporada(M) * 100:.0f}%"]],
+        textos_o.append(estado_app.formato_porcentaje(o[j], decimales=0))
+    temporada = estado_app.formato_porcentaje(indicadores.ocupacion_temporada(M), decimales=0)
+    tabla_o = pd.DataFrame([textos_o + [temporada]],
                            index=["o(j)"], columns=encabezados + ["u(i)"])
     st.table(tabla_o)
     st.caption("o(j) y u(i) cuentan solo reservas confirmadas. o(j) se calcula siempre con las "

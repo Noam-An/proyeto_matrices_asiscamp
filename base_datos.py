@@ -9,8 +9,9 @@
 #     así un apóstrofo (O'Higgins) no rompe la consulta y se evita la inyección SQL.
 #
 # Cada función abre la conexión, hace su trabajo y la cierra.
-# El parámetro "ruta" permite usar otro archivo en las pruebas; si no se indica,
-# se usa la base real de configuracion.py.
+# El parámetro "ruta" permite usar otro archivo en las pruebas. Si no se indica (None),
+# conectar() usa la ruta de configuracion.py EN ESE MOMENTO. Se lee al llamar a la función
+# y no al importar el módulo, para que las pruebas puedan cambiarla de forma segura.
 
 import os
 import sqlite3
@@ -25,9 +26,12 @@ COLUMNAS = ["id", "nombre", "telefono", "sitio", "noche_llegada", "noches", "per
 def conectar(ruta):
     """Abre la base de datos (si el archivo no existe, sqlite3 lo crea).
 
+    Si ruta es None, usa la base de configuracion.py.
     Antes crea la carpeta (por ejemplo, datos/) si todavía no existe.
     Devuelve: la conexión.
     """
+    if ruta is None:
+        ruta = configuracion.RUTA_BASE_DATOS
     carpeta = os.path.dirname(ruta)
     if carpeta != "":
         os.makedirs(carpeta, exist_ok=True)
@@ -42,7 +46,7 @@ def fila_a_diccionario(fila):
     return reserva
 
 
-def crear_tabla(ruta=configuracion.RUTA_BASE_DATOS):
+def crear_tabla(ruta=None):
     """Crea la tabla reservas si todavía no existe (IF NOT EXISTS: no borra nada si ya existe)."""
     conexion = conectar(ruta)
     conexion.execute("""
@@ -64,7 +68,7 @@ def crear_tabla(ruta=configuracion.RUTA_BASE_DATOS):
     conexion.close()
 
 
-def guardar_reserva(reserva, ruta=configuracion.RUTA_BASE_DATOS):
+def guardar_reserva(reserva, ruta=None):
     """Inserta una reserva nueva (INSERT).
 
     Recibe: un diccionario con todas las columnas menos "id" (la base lo asigna sola).
@@ -86,7 +90,7 @@ def guardar_reserva(reserva, ruta=configuracion.RUTA_BASE_DATOS):
     return id_nuevo
 
 
-def listar_reservas(ruta=configuracion.RUTA_BASE_DATOS):
+def listar_reservas(ruta=None):
     """Lee todas las reservas (SELECT), ordenadas por id.
 
     Devuelve: una lista de diccionarios, una por fila.
@@ -105,7 +109,7 @@ def listar_reservas(ruta=configuracion.RUTA_BASE_DATOS):
     return lista
 
 
-def buscar_reserva(id_reserva, ruta=configuracion.RUTA_BASE_DATOS):
+def buscar_reserva(id_reserva, ruta=None):
     """Lee una sola reserva por su id.
 
     Devuelve: un diccionario, o None si no existe.
@@ -123,7 +127,7 @@ def buscar_reserva(id_reserva, ruta=configuracion.RUTA_BASE_DATOS):
     return fila_a_diccionario(fila)
 
 
-def actualizar_estado(id_reserva, estado, ruta=configuracion.RUTA_BASE_DATOS):
+def actualizar_estado(id_reserva, estado, ruta=None):
     """Cambia solo el estado de una reserva (UPDATE). Se usa para cancelar."""
     conexion = conectar(ruta)
     conexion.execute("UPDATE reservas SET estado = ? WHERE id = ?", (estado, id_reserva))
@@ -131,7 +135,7 @@ def actualizar_estado(id_reserva, estado, ruta=configuracion.RUTA_BASE_DATOS):
     conexion.close()
 
 
-def registrar_confirmacion(id_reserva, tipo_cliente, fecha_confirmacion, ruta=configuracion.RUTA_BASE_DATOS):
+def registrar_confirmacion(id_reserva, tipo_cliente, fecha_confirmacion, ruta=None):
     """Confirma una pendiente (UPDATE): estado, tipo de cliente c y fecha de confirmación (O-01)."""
     conexion = conectar(ruta)
     conexion.execute(
