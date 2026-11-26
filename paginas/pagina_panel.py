@@ -43,10 +43,12 @@ if len(lista) == 0:
 # Por defecto: la noche de hoy si cae dentro de la temporada; si no, la noche 1.
 noche_hoy = reservas.fecha_a_noche(date.today())
 if noche_hoy >= 1 and noche_hoy <= n:
-    posicion_inicial = noche_hoy - 1
+    posicion_inicial = matrices.numero_a_indice(noche_hoy)
 else:
     posicion_inicial = 0
 
+# format_func: se pasa el NOMBRE de la función, sin paréntesis; Streamlit la llama con cada
+# opción (1, 2, ..., n) para saber qué texto mostrar. Así la opción sigue siendo el número de noche.
 noche = st.selectbox("Noche que quiere revisar", options=list(range(1, n + 1)),
                      index=posicion_inicial, format_func=estado_app.etiqueta_noche)
 

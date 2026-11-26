@@ -10,6 +10,7 @@ import streamlit as st
 import configuracion
 import estado_app
 import indicadores
+import matrices
 import reservas
 
 M = st.session_state["M"]
@@ -29,7 +30,7 @@ ingreso = indicadores.ingreso_estimado(np.array(configuracion.TARIFAS), M, np.ar
 noches_sin_datos = []
 for j in range(n):
     if p[j] is None:
-        noches_sin_datos.append(j + 1)          # se muestra con numeración desde 1
+        noches_sin_datos.append(matrices.indice_a_numero(j))    # se muestra con numeración desde 1
 
 # ---------------------------------------------------------------------------
 # Indicadores numéricos

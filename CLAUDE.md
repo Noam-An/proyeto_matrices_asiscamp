@@ -16,7 +16,7 @@ Stack: Python + NumPy + Streamlit + SQLite. Ver `README.md` y `docs/fase1_planif
 
 - **SQL solo en `base_datos.py`**: una sola tabla (`reservas`), solo `CREATE TABLE`, `INSERT`, `SELECT` y `UPDATE`, siempre con parámetros (`?`), nunca concatenando textos y **sin `DELETE`** (una cancelada se marca «cancelada»).
 - **Los módulos de lógica no importan Streamlit** (`matrices.py`, `indicadores.py`, `reservas.py`, `clientes.py`, `base_datos.py`). Reciben y devuelven datos de Python y arreglos de NumPy.
-- **Numeración desde 1 → desde 0 solo en `numero_a_indice()` de `matrices.py`.** La tabla, la interfaz y el resto del código usan sitio y noche desde 1.
+- **Conversión de numeración solo en `matrices.py`**: `numero_a_indice()` (desde 1 → índice de NumPy desde 0) e `indice_a_numero()` (al revés, para mostrar). Nunca escribir `sitio - 1` o `j + 1` a mano. La tabla, la interfaz y el resto del código usan sitio y noche desde 1. (Las restas de días en fechas, como `inicio + (j − 1) días`, no son índices.)
 - **M, P y R no se guardan**: se reconstruyen desde la tabla `reservas` (única fuente de verdad, O-18). Al guardar: validar → escribir en SQLite → actualizar las matrices.
 - **Antes de validar una reserva nueva, volver a leer la tabla** y reconstruir M y P (O-22).
 - **Parámetros del camping en `configuracion.py`** (fecha de inicio, unidades, t, f), no en la base de datos.

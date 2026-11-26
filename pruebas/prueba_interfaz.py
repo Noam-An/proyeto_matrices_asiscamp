@@ -16,9 +16,11 @@
 
 import os
 
-# 1) ANTES de importar los demás módulos: usar una base de datos de PRUEBA.
-#    Las funciones de base_datos.py y reservas.py toman la ruta de configuracion.py
-#    al importarse, por eso este cambio debe ir primero. La base real no se toca.
+# 1) Usar una base de datos de PRUEBA, para no tocar la base real.
+#    Las funciones de base_datos.py y reservas.py reciben ruta=None y resuelven la ruta
+#    AL LLAMARSE (base_datos.conectar lee configuracion.RUTA_BASE_DATOS en ese momento).
+#    Por eso basta con cambiarla aquí; se hace al inicio del archivo solo por seguridad,
+#    antes de que se ejecute cualquier prueba.
 import configuracion
 
 configuracion.RUTA_BASE_DATOS = "datos/prueba_interfaz.db"
@@ -33,7 +35,11 @@ import estado_app
 import indicadores
 import reservas
 
-RUTA_APP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "app.py")
+# AppTest busca el archivo DESDE LA CARPETA DE ESTE ARCHIVO (pruebas/), no desde donde se
+# ejecuta el comando. Por eso "../app.py": subir a la carpeta del proyecto y abrir app.py.
+# (La app, a su vez, usa rutas como "datos/..." y "paginas/...", por lo que las pruebas
+# se ejecutan desde la carpeta del proyecto:  python -m pruebas.todas)
+RUTA_APP = "../app.py"
 PAGINAS = ["paginas/pagina_panel.py", "paginas/pagina_reservas.py", "paginas/pagina_registrar.py",
            "paginas/pagina_disponibilidad.py", "paginas/pagina_clientes.py", "paginas/pagina_reportes.py"]
 

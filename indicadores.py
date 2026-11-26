@@ -162,6 +162,8 @@ def proporcion_recurrentes(M, R):
         if ocupados[j] == 0:
             resultado.append(None)
         else:
+            # float(...) convierte el número de NumPy en un número normal de Python,
+            # igual que los que devuelve la versión con for.
             resultado.append(float(recurrentes[j] / ocupados[j]))
     return resultado
 

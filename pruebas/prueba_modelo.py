@@ -39,7 +39,10 @@ def prueba_numeracion():
     # Sitio 1 / noche 1 de la fórmula = índice 0 en NumPy.
     assert matrices.numero_a_indice(1) == 0
     assert matrices.numero_a_indice(3) == 2
-    print("OK  numeración desde 1 -> índice desde 0")
+    # Y al revés: índice 18 de NumPy = noche 19. Ida y vuelta devuelve el mismo número.
+    assert matrices.indice_a_numero(18) == 19
+    assert matrices.indice_a_numero(matrices.numero_a_indice(5)) == 5
+    print("OK  numeración desde 1 <-> índice desde 0 (ida y vuelta)")
 
 
 def prueba_crear_matrices():

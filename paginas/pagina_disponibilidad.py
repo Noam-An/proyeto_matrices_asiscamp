@@ -79,6 +79,10 @@ def colorear(tabla_a_pintar):
     """Devuelve una tabla del mismo tamaño con el CSS de cada celda, según M y P.
 
     Styler.apply(..., axis=None) llama a esta función UNA vez con la tabla completa.
+
+    Usa M, P, n y filas_visibles aunque no los recibe como parámetros: se definieron
+    afuera, en el nivel superior de este archivo, y una función puede LEER esas variables.
+    (Solo las lee; no las modifica.)
     """
     estilos = []
     for i in filas_visibles:
@@ -100,6 +104,8 @@ with st.container(border=True):
     st.caption("Cada celda ocupada muestra el N° de la reserva (ver página Reservas). "
                "Si no se ven todas las noches, deslice la tabla hacia el lado.")
     # st.table dibuja una tabla fija (HTML) que respeta los colores de Styler.
+    # Styler.apply: se pasa el nombre de la función (colorear), sin paréntesis; pandas la llama
+    # con la tabla y usa la tabla de CSS que devuelve para pintar cada celda.
     st.table(tabla.style.apply(colorear, axis=None))
 
     # Fila o(j): SIEMPRE con todas las unidades (s), aunque el filtro muestre solo una parte.

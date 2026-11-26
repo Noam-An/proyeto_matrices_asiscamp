@@ -86,7 +86,8 @@ def listar_clientes(lista_reservas):
     for telefono in por_telefono:
         historial = por_telefono[telefono]
         clientes.append({
-            "nombre": historial[-1]["nombre"],        # el nombre de su reserva más reciente
+            # historial[-1] es el ÚLTIMO elemento de la lista (índice −1): su reserva más reciente.
+            "nombre": historial[-1]["nombre"],
             "telefono": telefono,
             "reservas": len(historial),
             "clasificacion": clasificacion_cliente(historial),

@@ -44,33 +44,28 @@ for cliente in lista_clientes:
                       "Reservas": cliente["reservas"], "Clasificación": cliente["clasificacion"]})
 
 
-def estilo_clasificacion(valor):
-    if valor == "Recurrente":
-        return "color: #A9741F; background-color: #F5EAD5; font-weight: 600"
-    if valor == "Nuevo":
-        return "color: #24804B; background-color: #E0F2E7; font-weight: 600"
-    return "color: #8A948E"
-
-
 if len(filas) == 0:
     st.info("Ningún cliente coincide con la búsqueda.")
 else:
     tabla = pd.DataFrame(filas)
-    st.dataframe(tabla.style.map(estilo_clasificacion, subset=["Clasificación"]), hide_index=True)
+    st.dataframe(tabla.style.map(estado_app.estilo_clasificacion, subset=["Clasificación"]), hide_index=True)
 
 # ---------------------------------------------------------------------------
 # Historial de un cliente
 # ---------------------------------------------------------------------------
 st.subheader("Historial de reservas")
 
+nombres_por_telefono = {}       # diccionario: teléfono -> nombre del cliente
+for cliente in lista_clientes:
+    nombres_por_telefono[cliente["telefono"]] = cliente["nombre"]
+
+
+def texto_cliente(telefono):
+    """Texto de cada opción de la lista de clientes: "Camila Rojas Fuentes · +56912345601"."""
+    return nombres_por_telefono[telefono] + " · " + telefono
+
+
 if len(lista_clientes) > 0:
-    nombres_por_telefono = {}
-    for cliente in lista_clientes:
-        nombres_por_telefono[cliente["telefono"]] = cliente["nombre"]
-
-    def texto_cliente(telefono):
-        return nombres_por_telefono[telefono] + " · " + telefono
-
     telefono = st.selectbox("Cliente", list(nombres_por_telefono.keys()), format_func=texto_cliente)
     historial = clientes.historial_cliente(telefono, lista)
     st.markdown("**Clasificación:** " + clientes.clasificacion_cliente(historial))

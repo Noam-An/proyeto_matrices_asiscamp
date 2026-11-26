@@ -10,7 +10,9 @@ import numpy as np
 
 
 # ---------------------------------------------------------------------------
-# Conversión de numeración (ÚNICO lugar del proyecto donde se hace)
+# Conversión de numeración (ÚNICO lugar del proyecto donde se hace):
+#   numero_a_indice(numero) = numero − 1   y   indice_a_numero(indice) = indice + 1
+# (Las restas de días en fechas, como "inicio + (j − 1) días", no son índices de arreglos.)
 #
 # Las fórmulas y la interfaz cuentan desde 1:  sitio 1, ..., s  y  noche 1, ..., n
 # NumPy cuenta desde 0:                        fila 0, ..., s-1 y columna 0, ..., n-1
@@ -25,6 +27,16 @@ def numero_a_indice(numero):
     Devuelve: el índice de NumPy (int), por ejemplo 0 o 2.
     """
     return numero - 1
+
+
+def indice_a_numero(indice):
+    """Lo inverso: convierte un índice de NumPy (desde 0) en un número de sitio o noche (desde 1).
+
+    Se usa para MOSTRAR resultados: la posición 18 de un vector de noches es la noche 19.
+    Recibe: indice (int), por ejemplo 18.
+    Devuelve: el número desde 1 (int), por ejemplo 19.
+    """
+    return indice + 1
 
 
 def crear_matriz_vacia(s, n):

@@ -31,6 +31,15 @@ def texto_filtro(opcion):
     return nombres_filtro[opcion] + " (" + str(cantidad[opcion]) + ")"
 
 
+def texto_reserva(reserva):
+    """Texto de una reserva en la lista «Confirmar o cancelar»."""
+    llegada = reservas.noche_a_fecha(reserva["noche_llegada"])
+    salida = reservas.fecha_salida(llegada, reserva["noches"])
+    return ("N° " + str(reserva["id"]) + " · " + reserva["nombre"] + " · "
+            + reservas.nombre_sitio(reserva["sitio"]) + " · " + reservas.formatear_fecha(llegada)
+            + " al " + reservas.formatear_fecha(salida) + " · " + reserva["estado"])
+
+
 filtro = st.radio("Mostrar", ["todas", "confirmada", "pendiente", "cancelada"],
                   format_func=texto_filtro, horizontal=True, label_visibility="collapsed")
 
@@ -43,6 +52,8 @@ if len(filas) == 0:
     st.info("No hay reservas con ese estado.")
 else:
     tabla = pd.DataFrame(filas)
+    # style.map: se pasa el nombre de la función, sin paréntesis; pandas la llama con el valor
+    # de cada celda de la columna «Estado» y usa el CSS que devuelve para pintarla.
     tabla_con_colores = tabla.style.map(estado_app.estilo_estado, subset=["Estado"])
     st.dataframe(tabla_con_colores, hide_index=True)
 
@@ -64,13 +75,6 @@ for reserva in lista:
 if len(activas) == 0:
     st.info("No hay reservas pendientes ni confirmadas.")
 else:
-    def texto_reserva(reserva):
-        llegada = reservas.noche_a_fecha(reserva["noche_llegada"])
-        salida = reservas.fecha_salida(llegada, reserva["noches"])
-        return ("N° " + str(reserva["id"]) + " · " + reserva["nombre"] + " · "
-                + reservas.nombre_sitio(reserva["sitio"]) + " · " + reservas.formatear_fecha(llegada)
-                + " al " + reservas.formatear_fecha(salida) + " · " + reserva["estado"])
-
     with st.container(border=True):
         elegida = st.selectbox("Reserva", activas, format_func=texto_reserva)
         es_pendiente = elegida["estado"] == "pendiente"

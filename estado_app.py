@@ -7,6 +7,7 @@
 import streamlit as st
 
 import configuracion
+import matrices
 import reservas
 
 DIAS_SEMANA = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
@@ -20,6 +21,13 @@ COLOR_ETIQUETA = {
 CELDA_DISPONIBLE = "background-color: #C4E7D1; color: #1B2620"
 CELDA_CONFIRMADA = "background-color: #CF4740; color: #FFFFFF; font-weight: 600"
 CELDA_PENDIENTE = "background-color: #EFBC3F; color: #1B2620; font-weight: 600"
+
+# Colores de la clasificación de clientes (página Clientes).
+ESTILO_CLASIFICACION = {
+    "Recurrente": "color: #A9741F; background-color: #F5EAD5; font-weight: 600",   # accent/ochre
+    "Nuevo": "color: #24804B; background-color: #E0F2E7; font-weight: 600",        # verde de estado
+}
+ESTILO_SIN_CLASIFICACION = "color: #8A948E"                                         # text/muted
 
 COLOR_BARRAS = "#3A7455"        # brand/forest-600
 COLOR_RECURRENTES = "#A9741F"   # accent/ochre-600
@@ -112,7 +120,7 @@ def etiqueta_corta_noche(noche):
 
 def etiqueta_unidad(sitio):
     """Texto para elegir una unidad: "S-02 · Sitio · $15.000 por noche"."""
-    posicion = sitio - 1    # las listas de configuracion.py empiezan en la posición 0
+    posicion = matrices.numero_a_indice(sitio)    # las listas de configuracion.py empiezan en la posición 0
     return (configuracion.NOMBRES_SITIOS[posicion] + " · " + configuracion.TIPOS_SITIOS[posicion]
             + " · " + formato_pesos(configuracion.TARIFAS[posicion]) + " por noche")
 
@@ -123,6 +131,13 @@ def estilo_estado(estado):
         texto, fondo = COLOR_ETIQUETA[estado]
         return "color: " + texto + "; background-color: " + fondo + "; font-weight: 600"
     return ""
+
+
+def estilo_clasificacion(clasificacion):
+    """CSS de una celda de la columna «Clasificación» de la página Clientes."""
+    if clasificacion in ESTILO_CLASIFICACION:
+        return ESTILO_CLASIFICACION[clasificacion]
+    return ESTILO_SIN_CLASIFICACION
 
 
 def texto_tipo_cliente(tipo_cliente):
