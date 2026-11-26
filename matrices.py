@@ -65,3 +65,44 @@ def marcar_noches(matriz, sitio, a, k, valor):
     i = numero_a_indice(sitio)
     for j in noches_solicitadas(a, k):
         matriz[i, numero_a_indice(j)] = valor
+
+
+# ---------------------------------------------------------------------------
+# Validación de disponibilidad (Etapa 2, pregunta 2)
+#
+#   N_ocupadas = {j : m_ij = 1 o p_ij = 1}
+#   La reserva se acepta solo si  N_solicitadas ∩ N_ocupadas = ∅
+# ---------------------------------------------------------------------------
+def noches_ocupadas(M, P, sitio):
+    """Calcula N_ocupadas del sitio: noches confirmadas (M) o retenidas por pendientes (P).
+
+    Recibe: las matrices M y P, y el sitio (desde 1).
+    Devuelve: una lista con los números de noche ocupados (desde 1).
+    """
+    i = numero_a_indice(sitio)
+    n = M.shape[1]                       # cantidad de columnas = noches de la temporada
+    ocupadas = []
+    for j in range(1, n + 1):            # j recorre las noches 1, 2, ..., n
+        columna = numero_a_indice(j)
+        if M[i, columna] == 1 or P[i, columna] == 1:
+            ocupadas.append(j)
+    return ocupadas
+
+
+def noches_en_conflicto(M, P, sitio, a, k):
+    """Calcula N_solicitadas ∩ N_ocupadas para el sitio.
+
+    Usa conjuntos de Python (set): el operador & es la intersección (∩).
+    Recibe: M, P, el sitio (desde 1), a y k.
+    Devuelve: una lista ordenada con las noches en conflicto (desde 1).
+              Si la lista está vacía, la intersección es ∅ y la reserva se puede aceptar.
+    """
+    solicitadas = set(noches_solicitadas(a, k))
+    ocupadas = set(noches_ocupadas(M, P, sitio))
+    conflicto = solicitadas & ocupadas
+    return sorted(conflicto)
+
+
+def esta_disponible(M, P, sitio, a, k):
+    """Devuelve True si N_solicitadas ∩ N_ocupadas = ∅ (no hay conflicto), y False si no."""
+    return len(noches_en_conflicto(M, P, sitio, a, k)) == 0

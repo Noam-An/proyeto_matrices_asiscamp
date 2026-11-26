@@ -643,15 +643,15 @@ Con el entorno virtual activado:
 
 ```bash
 streamlit run app.py               # Abre la aplicación en el navegador (http://localhost:8501)
+python -m pruebas.prueba_modelo    # Pruebas del modelo (caso I = 70.000, disponibilidad, indicadores)
 ```
 
-Para detenerla: `Ctrl + C` en la terminal.
+Para detener la app: `Ctrl + C` en la terminal. Las pruebas imprimen `OK` por cada caso y terminan con «Todas las pruebas pasaron.»
 
 Comandos que se agregan en las fases siguientes:
 
 ```bash
 python datos_simulados.py          # (Fase 4) Crea datos/asiscamp.db con reservas simuladas
-python -m pruebas.prueba_modelo    # (Fase 3) Ejecuta las pruebas del modelo (con assert)
 ```
 
 ## 11. Ejemplos de uso
