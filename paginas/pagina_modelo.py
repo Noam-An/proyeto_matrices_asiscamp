@@ -65,13 +65,12 @@ with pestana_nuevos:
 st.subheader("Condiciones del modelo")
 r_menor_o_igual_m, m_mas_p_hasta_1 = matrices.cumple_condiciones(M, P, R)
 
-# icon="✅" muestra el emoji como ícono del mensaje (a la izquierda del texto).
 if r_menor_o_igual_m:
-    st.success("r_ij ≤ m_ij en todas las celdas", icon="✅")
+    st.success("r_ij ≤ m_ij en todas las celdas")
 else:
-    st.error("r_ij ≤ m_ij no se cumple en alguna celda", icon="❌")
+    st.error("r_ij ≤ m_ij no se cumple en alguna celda")
 
 if m_mas_p_hasta_1:
-    st.success("m_ij + p_ij ≤ 1 en todas las celdas", icon="✅")
+    st.success("m_ij + p_ij ≤ 1 en todas las celdas")
 else:
-    st.error("m_ij + p_ij ≤ 1 no se cumple en alguna celda", icon="❌")
+    st.error("m_ij + p_ij ≤ 1 no se cumple en alguna celda")

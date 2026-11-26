@@ -152,7 +152,7 @@ def prueba_pagina_modelo():
     assert "Celdas con 1: 9 de 310" in textos_markdown       # P
     assert "Celdas con 1: 43 de 310" in textos_markdown      # R
     assert "Celdas con 1: 94 de 310" in textos_markdown      # M − R = 137 − 43
-    # El ✅ es el ícono del mensaje (icon="✅"); .value devuelve solo el texto.
+    # Los mensajes verdes (st.success) deben decir exactamente estos textos.
     assert textos(at.success) == ["r_ij ≤ m_ij en todas las celdas", "m_ij + p_ij ≤ 1 en todas las celdas"]
     assert len(at.error) == 0
     print("OK  página Modelo matemático: M, P, R y M − R con sus sumas y las dos condiciones")

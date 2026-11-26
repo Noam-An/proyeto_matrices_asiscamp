@@ -11,7 +11,7 @@ Integrantes:
 - Rocío Daniela Araya Bordones – Ingeniería Informática
 - María José Maldonado Vélez – Analista Programador
 
-**Documentos complementarios:** [planificación (Fase 1)](docs/fase1_planificacion.md) · [guion de demostración](docs/guion_demo.md) · [defensa y resumen para la Etapa 3 (Fase 7)](docs/fase7_defensa.md) · [especificación de diseño](docs/mockups/DISENO.md)
+**Documentos complementarios:** [planificación (Fase 1)](docs/fase1_planificacion.md) · [guion de demostración completo](docs/guion_demo.md) · [guion corto para la presentación](docs/guion_presentacion.md) · [defensa y resumen para la Etapa 3 (Fase 7)](docs/fase7_defensa.md) · [especificación de diseño](docs/mockups/DISENO.md)
 
 ---
 
@@ -50,9 +50,9 @@ Los campings de Coquimbo gestionan sus reservas, su base de clientes y su person
 
 ## 3. Objetivo general
 
-Diseñar un modelo matemático de ocupación y reservas para los campings de Coquimbo que arriendan sitios y quinchos, que a partir de matrices de sitios por noches calcule la ocupación diaria y por sitio, estime el ingreso de la temporada y determine la proporción de clientes nuevos y recurrentes, para apoyar las decisiones del administrador. *(Etapa 1)*
+Desarrollar un prototipo web en Python (Streamlit) basado en matrices de ocupación y cálculo de ingresos, que valide la disponibilidad de las reservas de sitios y quinchos de campings de Coquimbo, calcule la ocupación diaria y por sitio, estime el ingreso de la temporada y determine la proporción de clientes nuevos y recurrentes, para apoyar las decisiones del administrador.
 
-El modelo se implementa en un prototipo web con Python, NumPy y Streamlit.
+> **Nota:** objetivo ajustado según la retroalimentación del docente (la Etapa 1 decía «Diseñar un modelo matemático…»). Ver O-28: el texto exacto está pendiente de confirmar con el profesor.
 
 ---
 
@@ -70,7 +70,7 @@ Ninguna observación cambia las fórmulas del modelo. El código las trata así:
 | O-04, O-18 y la regla de clasificación de O-01 | Se aplica la decisión del equipo. La documentación formal queda pendiente para la Etapa 3 |
 | O-02, O-03, O-05, O-08, O-11 y O-19 | Solo una solución provisoria mínima (ver tabla siguiente). La observación sigue abierta |
 | Resto de O-01 a O-19 (incluidos los casos de cancelación de O-01) | No se implementa ninguna corrección sin aprobación del equipo |
-| O-20 en adelante | Registradas. Solo se aplican las que tienen decisión del equipo (O-21, O-22, O-26 y O-27); el resto espera aprobación |
+| O-20 en adelante | Registradas. Solo se aplican las que tienen decisión del equipo (O-21, O-22, O-26, O-27 y O-28); el resto espera aprobación |
 
 Notas de implementación provisoria (no resuelven la observación):
 
@@ -114,6 +114,7 @@ Notas de implementación provisoria (no resuelven la observación):
 | O-25 | Nombre del proyecto distinto entre la Etapa 1 y la Etapa 2 | Forma | Baja | Pendiente de revisión |
 | O-26 | Los mockups de Figma contradicen el modelo matemático | Diseño / modelo | Alta | Pendiente de revisión (decisión: mockups solo como referencia visual) |
 | O-27 | Uso de pandas en la interfaz | Tecnología | Baja | Pendiente de revisión (decisión: solo en las páginas de Streamlit) |
+| O-28 | Objetivo general ajustado según el docente | Documento | Media | Pendiente de revisión (decisión: objetivo nuevo; confirmar texto con el profesor) |
 
 ---
 
@@ -497,6 +498,20 @@ Texto propuesto para la Etapa 3:
 
 **Estado:** Pendiente de revisión (decisión tomada; falta incorporarla al documento en la Etapa 3).
 
+### O-28. Objetivo general ajustado según la retroalimentación del docente
+
+**Origen:** retroalimentación del profesor antes de la presentación. Afecta a la Etapa 1 (objetivo general) y a la sección 3 de este README.
+
+**Problema:** el objetivo de la Etapa 1 dice «**Diseñar un modelo matemático** de ocupación y reservas…», pero el producto que se entrega y se defiende es un **prototipo web** que implementa ese modelo. El profesor indicó que el objetivo debía reflejar el desarrollo del prototipo.
+
+| Antes (Etapa 1) | Ahora (decisión del equipo) |
+|---|---|
+| Diseñar un modelo matemático de ocupación y reservas para los campings de Coquimbo que arriendan sitios y quinchos, que a partir de matrices de sitios por noches calcule la ocupación diaria y por sitio, estime el ingreso de la temporada y determine la proporción de clientes nuevos y recurrentes, para apoyar las decisiones del administrador. | Desarrollar un prototipo web en Python (Streamlit) basado en matrices de ocupación y cálculo de ingresos, que valide la disponibilidad de las reservas de sitios y quinchos de campings de Coquimbo, calcule la ocupación diaria y por sitio, estime el ingreso de la temporada y determine la proporción de clientes nuevos y recurrentes, para apoyar las decisiones del administrador. |
+
+**Decisión del equipo:** usar el objetivo nuevo en el README y en los documentos de la presentación. No cambia el modelo, las fórmulas ni el código: el prototipo ya valida la disponibilidad y calcula los mismos indicadores.
+
+**Estado:** Pendiente de revisión (decisión tomada; **falta confirmar el texto exacto con el profesor** e incorporarlo a la Etapa 3).
+
 ---
 
 ## 5. Tecnologías utilizadas
@@ -550,8 +565,9 @@ proyeto_matrices_asiscamp/
 │   └── prueba_reservas.py  # Validaciones, estados, clasificación y persistencia
 └── docs/
     ├── fase1_planificacion.md
-    ├── guion_demo.md       # Demostración en vivo con valores exactos (Fase 6)
-    ├── fase7_defensa.md    # Arquitectura, reparto de la defensa, preguntas y resumen O-01 a O-27
+    ├── guion_demo.md       # Demostración completa con valores exactos (Fase 6)
+    ├── guion_presentacion.md  # Demostración corta (4 min) por principio del modelo
+    ├── fase7_defensa.md    # Estructura de la presentación, reparto, preguntas, retrospectiva y resumen O-01 a O-28
     ├── capturas/           # Capturas de las páginas (Fase 7)
     ├── mockups/            # Imágenes de Figma + DISENO.md (referencia visual, O-26)
     └── referencia/         # Etapa 1 (PDF) y Etapa 2 (DOCX)
@@ -753,4 +769,4 @@ Más capturas (Reservas y Clientes) en [docs/capturas/](docs/capturas/).
 - Mejoras futuras que aparecen en los mockups pero quedan fuera del alcance (O-26): inicio de sesión y perfil, notificaciones, actividad reciente y movimientos del día, exportar CSV o reportes, ticket promedio e indicadores separados por tipo de unidad.
 - «Total estimado» por reserva (aparece en el mockup de Registrar reserva): tendría base en el modelo, porque es el aporte de esa reserva a I (tᵢ · Σ f_j sobre sus noches). Pero debería mostrarse **solo en las confirmadas**: en una pendiente se confundiría con un ingreso, y el dueño del camping dijo que las pendientes no las cuenta como ingreso.
 - La fecha de inicio de la temporada no debe cambiarse con reservas cargadas (ver O-19).
-- Las observaciones de la sección 4 (O-01 a O-27) quedan pendientes para la retrospectiva de la Etapa 3.
+- Las observaciones de la sección 4 (O-01 a O-28) quedan pendientes para la retrospectiva de la Etapa 3.

@@ -45,7 +45,7 @@ streamlit run app.py
 | Modelo matemático · pestaña M | (S-05, noche 22) y (S-05, noche 23) = **0** · celdas con 1: 137 | **1** y **1** · celdas con 1: **139** |
 | Modelo matemático · pestaña R | (S-05, noches 22 y 23) = **0** · celdas con 1: 43 | **1** y **1** · celdas con 1: **45** |
 
-**Ir a *Modelo matemático* → pestaña M:** las celdas (S-05, noche 22) y (S-05, noche 23) pasaron de 0 a 1. En la pestaña R también, porque Camila es recurrente. Las dos condiciones siguen en ✅.
+**Ir a *Modelo matemático* → pestaña M:** las celdas (S-05, noche 22) y (S-05, noche 23) pasaron de 0 a 1. En la pestaña R también, porque Camila es recurrente. Las dos condiciones siguen en verde.
 
 **Explicar:**
 - El teléfono se guardó como `+56912345601`, igual que sus otras reservas: por eso c = 1 (ya tenía otra confirmada).

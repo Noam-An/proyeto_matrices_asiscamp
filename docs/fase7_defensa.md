@@ -1,17 +1,17 @@
 # ASISCAMP · Fase 7: documentación y preparación de la defensa
 
 > Documento de trabajo del equipo para preparar la presentación y la Etapa 3.
-> Complementa al [README](../README.md) (instalación, modelo, observaciones) y al [guion de demostración](guion_demo.md).
+> Complementa al [README](../README.md) (instalación, modelo, observaciones), al [guion corto de la presentación](guion_presentacion.md) y al [guion de demostración completo](guion_demo.md).
 
 ## Índice
 
 1. Qué se entrega
 2. Arquitectura explicada
-3. Reparto de la defensa entre las cuatro integrantes
+3. Presentación: estructura (8 min), reparto y retrospectiva de un minuto
 4. Ensayo: cada integrante ejecuta el guion en su computador
 5. Preguntas y respuestas para la defensa
 6. Errores que encontramos durante el desarrollo (y qué aprendimos)
-7. Sección 4 del README resumida para la Etapa 3 (O-01 a O-27)
+7. Sección 4 del README resumida para la Etapa 3 (O-01 a O-28)
 8. Lista de verificación antes de presentar
 
 ---
@@ -25,8 +25,9 @@
 | Registro de reservas en SQLite (única fuente de verdad) | `base_datos.py`, `datos/asiscamp.db` |
 | 36 reservas simuladas de un camping de Coquimbo | `datos_simulados.py` |
 | 39 pruebas automáticas con `assert` | `python -m pruebas.todas` · cobertura en README, sección 10.1 |
-| Observaciones para la retrospectiva (O-01 a O-27) | README, sección 4 · resumen en la sección 7 de este documento |
-| Guion de demostración con valores exactos | [guion_demo.md](guion_demo.md) |
+| Observaciones para la retrospectiva (O-01 a O-28) | README, sección 4 · resumen en la sección 7 de este documento |
+| Guion corto para la presentación (4 min, por principio) | [guion_presentacion.md](guion_presentacion.md) |
+| Guion de demostración completo con valores exactos | [guion_demo.md](guion_demo.md) |
 | Capturas de pantalla | [capturas/](capturas/) |
 
 **Cifras clave de los datos simulados (para recordar en la presentación):** 10 unidades (8 sitios y 2 quinchos), 31 noches (enero de 2027), 36 reservas (30 confirmadas, 3 pendientes y 3 canceladas), ocupación de la temporada **44,2 %**, ingreso estimado **I = $2.610.000**, noches sin ocupación: **19 y 20**. Caso de validación de la Etapa 2: **I = 70.000**.
@@ -86,18 +87,43 @@ Las matrices **no se guardan**: se calculan desde la tabla al abrir la app y des
 
 ---
 
-## 3. Reparto de la defensa entre las cuatro integrantes
+## 3. Presentación: estructura, reparto y retrospectiva
 
-Propuesta: cada bloque tiene una responsable, que lo presenta y responde primero. **Todas deben poder responder sobre los demás bloques**; para eso, cada integrante repasa las preguntas de la sección 5 de los otros bloques.
+> ⚠️ **Todas las integrantes deben dominar todos los temas**, porque las preguntas del profesor son **individuales**: cualquiera puede recibir una pregunta sobre el modelo, SQLite, la interfaz o las pruebas. Los bloques de abajo solo definen **quién habla** en cada parte de la presentación.
 
-| Bloque | Responsable | Qué presenta (3 a 4 min) | Archivos que debe dominar | Preguntas (sección 5) |
+### 3.1. Estructura de la presentación (8 minutos, margen hasta 10)
+
+| Parte | Tiempo | Acumulado | Contenido | Habla | Apoyo |
+|---|---|---|---|---|---|
+| **1. Proyecto** | 1:30 | 1:30 | Problema (cuaderno y celular: dobles reservas, sin disponibilidad clara, sin estimar ingresos, se pierde el historial). Objetivo general (README, sección 3, ajustado según el docente, O-28). Solución: prototipo web con Python, NumPy, Streamlit y SQLite, con datos simulados de un camping de Coquimbo | ______________ | README, secciones 1 a 3 |
+| **2. Modelo** | 1:00 | 2:30 | M, P y R (unidades × noches, 0 y 1). Validación N_solicitadas ∩ N_ocupadas = ∅. Fórmulas o(j), u(i), I = tᵀ·M·f, p(j) y M − R. Caso de la Etapa 2: I = 70.000 | ______________ | README, sección 7 |
+| **3. Demostración** | 4:00 | 6:30 | Guion corto por principio: M, I, R, conjuntos, P, o(j) y u(i), p(j) y M − R | ______________ | [guion_presentacion.md](guion_presentacion.md) |
+| **4. Retrospectiva** | 1:00 | 7:30 | Cuatro puntos: O-26, O-18, O-01 y lo pendiente (ver 3.3) | ______________ | Sección 3.3 |
+| **5. Cierre** | 0:30 | 8:00 | Qué cumple el objetivo; 39 pruebas automáticas; próximos pasos para la Etapa 3 | ______________ | Sección 1 de este documento |
+
+Sugerencia de reparto (lo decide el equipo): una integrante abre con **Proyecto** y cierra; otra presenta el **Modelo**; otra hace la **Demostración** (si prefieren, dos integrantes se la reparten: pasos 1 a 4 y 5 a 7); otra presenta la **Retrospectiva**.
+
+### 3.2. Temas para preparar las preguntas (todas los repasan todos)
+
+Cada bloque agrupa temas y preguntas de la sección 5. La «coordinadora» solo organiza el repaso de ese bloque con el resto del equipo; **todas** deben poder responder cualquier pregunta.
+
+| Bloque | Coordina el repaso | Temas | Archivos | Preguntas (sección 5) |
 |---|---|---|---|---|
-| **A. Modelo y NumPy** | ______________ | M, P y R; N_solicitadas ∩ N_ocupadas = ∅; o(j), u(i), I = tᵀ·M·f, p(j), M − R; caso I = 70.000; numeración desde 1 vs. desde 0 | `matrices.py`, `indicadores.py`, `configuracion.py` | A1–A11 |
+| **A. Modelo y NumPy** | ______________ | M, P y R; N_solicitadas ∩ N_ocupadas = ∅; o(j), u(i), I = tᵀ·M·f, p(j), M − R; caso I = 70.000; numeración desde 1 vs. desde 0; `.all()` | `matrices.py`, `indicadores.py`, `configuracion.py` | A1–A11 |
 | **B. Reservas y SQLite** | ______________ | Tabla `reservas` como única fuente de verdad; estados y transiciones; tipo de cliente; teléfono; validaciones | `base_datos.py`, `reservas.py`, `clientes.py`, `datos_simulados.py` | B1–B10 |
-| **C. Interfaz** | ______________ | Recorrido por las 7 páginas (guion de demostración), incluida *Modelo matemático*; `session_state` y `st.rerun()`; mockups de Figma como referencia visual; pandas solo para mostrar | `app.py`, `estado_app.py`, `paginas/` | C1–C12 |
-| **D. Pruebas y retrospectiva** | ______________ | Pruebas con `assert` y AppTest; errores encontrados; observaciones O-01 a O-27 para la Etapa 3 | `pruebas/`, README sección 4 | D1–D8 |
+| **C. Interfaz** | ______________ | Las 7 páginas, incluida *Modelo matemático*; `session_state` y `st.rerun()`; función como parámetro; `st.tabs`; mockups como referencia visual; pandas solo para mostrar | `app.py`, `estado_app.py`, `paginas/` | C1–C12 |
+| **D. Pruebas y retrospectiva** | ______________ | Pruebas con `assert` y AppTest; errores encontrados; observaciones O-01 a O-28 | `pruebas/`, README sección 4 | D1–D8 |
 
-**Orden sugerido:** A (el modelo es la base) → B (cómo se guardan las reservas) → C (demo en vivo) → D (pruebas y lo que queda para la Etapa 3).
+### 3.3. Retrospectiva de un minuto (qué decir)
+
+Cuatro puntos de unos 15 segundos cada uno:
+
+| # | Observación | Qué decir |
+|---|---|---|
+| 1 | **O-26 · El modelo manda sobre Figma** | «Los mockups de Figma contaban las pendientes como ocupación e ingreso: mostraban 28 % de ocupación, y con el modelo de la Etapa 2 es 18,5 %. Decidimos usar Figma solo como referencia visual y seguir las fórmulas del modelo.» |
+| 2 | **O-18 · SQLite como mejora de la persistencia** | «Las Etapas no decían dónde guardar las reservas. Usamos SQLite con una sola tabla como única fuente de verdad, y las matrices se reconstruyen desde ella. Así no pueden quedar distintas, que era el problema del cuaderno y el celular.» |
+| 3 | **O-01 · Cliente recurrente y el caso de Martina** | «Definimos que un cliente es recurrente si, al confirmar, su teléfono ya tiene otra reserva confirmada. Queda abierto qué pasa al cancelar: Martina confirmó una segunda reserva, la canceló, y hoy aparece como nueva. Lo llevamos a la Etapa 3.» |
+| 4 | **Lo pendiente · O-02 y O-03** | «Faltan dos reglas del modelo: el vencimiento automático de las pendientes en uno o dos días (O-02) y la validación de la capacidad de cada unidad (O-03). Hoy se registran, pero no se aplican.» |
 
 ---
 
@@ -248,7 +274,7 @@ Solo como referencia **visual** (O-26): colores, distribución y componentes. Su
 El filtro solo cambia qué filas se **ven**. o(j) se calcula siempre con las 10 unidades; separar indicadores por tipo de unidad no está aprobado (O-04).
 
 **C11. ¿Dónde se ven las matrices del modelo en la app?**
-En la página **Modelo matemático** (última del menú). Tiene una pestaña por matriz (M, P, R y M − R) con sus 0 y 1: filas = unidades S-01 … Q-02, columnas = noches 1 … 31, y las celdas con 1 en verde. Bajo cada una está su definición de la Etapa 2 y cuántas celdas valen 1 (con los datos simulados: M = 137, P = 9, R = 43 y M − R = 94 de 310). Al final aparecen las dos condiciones con ✅. El calendario de *Disponibilidad* no es una matriz del modelo: **combina** M (rojo) y P (amarillo) y escribe el número de reserva. En la demostración se ve cómo una reserva confirmada cambia celdas de M de 0 a 1 (guion, pasos 1 y 3).
+En la página **Modelo matemático** (última del menú). Tiene una pestaña por matriz (M, P, R y M − R) con sus 0 y 1: filas = unidades S-01 … Q-02, columnas = noches 1 … 31, y las celdas con 1 en verde. Bajo cada una está su definición de la Etapa 2 y cuántas celdas valen 1 (con los datos simulados: M = 137, P = 9, R = 43 y M − R = 94 de 310). Al final aparecen las dos condiciones (r_ij ≤ m_ij y m_ij + p_ij ≤ 1) en un mensaje verde (`st.success`), o rojo (`st.error`) si alguna no se cumpliera. El calendario de *Disponibilidad* no es una matriz del modelo: **combina** M (rojo) y P (amarillo) y escribe el número de reserva. En la demostración se ve cómo una reserva confirmada cambia celdas de M de 0 a 1 (guion, pasos 1 y 3).
 
 **C12. ¿Qué hace `st.tabs`?**
 Crea pestañas: `pestana_m, pestana_p, pestana_r, pestana_nuevos = st.tabs(["M", "P", "R", "M − R"])` devuelve una «caja» por pestaña, y lo que se escribe dentro de `with pestana_m:` aparece solo al hacer clic en esa pestaña. Streamlit envía el contenido de todas a la vez; cambiar de pestaña no vuelve a ejecutar el script.
@@ -273,7 +299,7 @@ Las funciones tenían `ruta=configuracion.RUTA_BASE_DATOS` como valor por defect
 **D6. ¿Las pruebas siempre tenían razón?**
 No. Dos veces falló una prueba porque **el valor esperado que escribimos estaba mal** (una matriz R de prueba y un conteo de estados), no el código. Una prueba compara lo esperado con lo calculado; cuando no coinciden, hay que revisar ambos.
 
-**D7. ¿Qué son las observaciones O-01 a O-27?**
+**D7. ¿Qué son las observaciones O-01 a O-28?**
 Inconsistencias o vacíos de las Etapas 1 y 2 detectados durante el desarrollo. No se corrigieron por cuenta propia: algunas tienen decisión del equipo, otras una solución provisoria en el código y otras quedan abiertas para la retrospectiva de la Etapa 3 (resumen en la sección 7).
 
 **D8. ¿Cuál es el caso abierto más importante?**
@@ -283,7 +309,7 @@ O-01, la cancelación: Martina Soto confirmó una segunda reserva (recurrente) y
 
 **G1. ¿Qué problema resuelve ASISCAMP?** Las dobles reservas, no saber la disponibilidad, no estimar el ingreso de la temporada y perder el historial de clientes, porque los campings anotan en cuaderno y celular.
 
-**G2. ¿Qué parte del objetivo general cumple el prototipo?** Calcula la ocupación diaria y por sitio, estima el ingreso de la temporada y determina la proporción de clientes nuevos y recurrentes a partir de matrices de sitios por noches.
+**G2. ¿Cuál es el objetivo general y qué cumple el prototipo?** Objetivo (ajustado según la retroalimentación del docente, O-28): «Desarrollar un prototipo web en Python (Streamlit) basado en matrices de ocupación y cálculo de ingresos, que valide la disponibilidad de las reservas de sitios y quinchos de campings de Coquimbo, calcule la ocupación diaria y por sitio, estime el ingreso de la temporada y determine la proporción de clientes nuevos y recurrentes, para apoyar las decisiones del administrador.» El prototipo cumple cada parte: valida la disponibilidad con N_solicitadas ∩ N_ocupadas = ∅, calcula o(j) y u(i), estima I = tᵀ·M·f y determina p(j) y M − R, todo a partir de las matrices M, P y R. (La Etapa 1 decía «Diseñar un modelo matemático…»; el modelo sigue siendo la base del prototipo.)
 
 **G3. ¿Qué no hace?** No vence las pendientes automáticamente (O-02), no valida la capacidad (O-03), no calcula el personal requerido y trabaja con datos simulados para un solo administrador (README, sección 12).
 
@@ -306,7 +332,7 @@ O-01, la cancelación: Martina Soto confirmó una segunda reserva (recurrente) y
 
 ---
 
-## 7. Sección 4 del README resumida para la Etapa 3 (O-01 a O-27)
+## 7. Sección 4 del README resumida para la Etapa 3 (O-01 a O-28)
 
 Una línea por observación: **qué teníamos** en las Etapas 1 y 2, **qué detectamos** y **qué decidimos** (o si sigue abierta). El detalle de cada una está en la sección 4 del README.
 
@@ -341,8 +367,9 @@ Una línea por observación: **qué teníamos** en las Etapas 1 y 2, **qué dete
 | O-25 | Nombre de la Etapa 1 y de la Etapa 2 | Son distintos y no se explica el cambio | Abierta (forma) | ⬜ |
 | O-26 | Mockups de Figma | Contaban pendientes en ocupación e ingreso, usaban RUT, sin f; afecta todos los gráficos de ocupación | Mockups solo como referencia visual; reglas de la Etapa 2 | ✅ |
 | O-27 | Tecnologías: Python, NumPy, Streamlit, Figma, GitHub | El calendario con colores necesitaba pandas (`Styler`) | pandas solo en la interfaz; el modelo usa solo NumPy | ✅ |
+| O-28 | Objetivo: «Diseñar un modelo matemático…» | El profesor indicó que el objetivo debía reflejar el prototipo que se entrega | Objetivo nuevo: «Desarrollar un prototipo web en Python (Streamlit)…»; falta confirmar el texto exacto con el profesor | ✅ |
 
-**Resumen (27):** 7 con decisión del equipo (O-01 en su regla de clasificación, O-04, O-18, O-21, O-22, O-26 y O-27), 9 con solución provisoria en el código (O-02, O-03, O-05, O-08, O-11, O-19, O-20, O-23 y O-24) y 11 abiertas sin cambios en el código (O-06, O-07, O-09, O-10, O-12 a O-17 y O-25; la mayoría de redacción o forma del documento). Todas siguen «Pendiente de revisión» hasta incorporarlas formalmente en la Etapa 3.
+**Resumen (28):** 8 con decisión del equipo (O-01 en su regla de clasificación, O-04, O-18, O-21, O-22, O-26, O-27 y O-28), 9 con solución provisoria en el código (O-02, O-03, O-05, O-08, O-11, O-19, O-20, O-23 y O-24) y 11 abiertas sin cambios en el código (O-06, O-07, O-09, O-10, O-12 a O-17 y O-25; la mayoría de redacción o forma del documento). Todas siguen «Pendiente de revisión» hasta incorporarlas formalmente en la Etapa 3.
 
 **Sugerencia para la retrospectiva:** priorizar las de tipo modelo con prioridad alta que siguen abiertas: **O-01** (cancelación, con el caso de Martina), **O-02** (vencimiento de pendientes) y **O-03** (capacidad).
 
@@ -351,6 +378,9 @@ Una línea por observación: **qué teníamos** en las Etapas 1 y 2, **qué dete
 ## 8. Lista de verificación antes de presentar
 
 - [ ] Las cuatro integrantes ejecutaron el guion en su computador (tabla 4.3 completa).
+- [ ] Ensayaron la presentación completa con cronómetro: 8 minutos (máximo 10), con el [guion corto](guion_presentacion.md) en la demostración.
+- [ ] Cada una puede decir la retrospectiva de un minuto (sección 3.3) y el objetivo general nuevo.
+- [ ] El texto del objetivo general está confirmado con el profesor (O-28).
 - [ ] `python -m pruebas.todas` pasa (39 pruebas) en el computador de la presentación.
 - [ ] La base parte desde cero: `datos/asiscamp.db` borrado y `python datos_simulados.py` ejecutado.
 - [ ] Cada responsable repasó las preguntas de su bloque **y** de los otros tres.

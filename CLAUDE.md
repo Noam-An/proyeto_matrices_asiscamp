@@ -6,7 +6,7 @@ Stack: Python + NumPy + Streamlit + SQLite. Ver `README.md` y `docs/fase1_planif
 ## Reglas generales
 
 - El modelo matemático de la Etapa 2 (README, sección 7) manda sobre cualquier otro documento. Las fórmulas no se cambian.
-- Las observaciones de la sección 4 del README no se aplican sin aprobación del equipo; las inconsistencias nuevas se registran con el siguiente ID (O-28, …).
+- Las observaciones de la sección 4 del README no se aplican sin aprobación del equipo; las inconsistencias nuevas se registran con el siguiente ID (O-29, …).
 - Código de nivel de 1.º–2.º año: funciones, listas, diccionarios, `for`/`if`, NumPy. Sin clases innecesarias, sin CSS personalizado, sin librerías extra. Pruebas con `assert`.
 - **pandas solo en las páginas de Streamlit** (`paginas/`), para mostrar tablas, gráficos y el calendario con `Styler` (O-27). Los indicadores se calculan solo con NumPy; pandas recibe resultados ya calculados.
 - Se trabaja por fases y se espera la aprobación del equipo antes de pasar a la siguiente.
