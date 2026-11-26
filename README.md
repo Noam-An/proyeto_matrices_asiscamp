@@ -438,7 +438,9 @@ Se aplicará en la Fase 4. No cambia el modelo: x sigue siendo el teléfono.
 
 | Mockup / `DISENO.md` | Modelo (Etapa 2) o decisión del equipo |
 |---|---|
-| La ocupación cuenta las pendientes: 47/168 = **28 %** | o(j) usa solo M (confirmadas): 31/168 = **18,5 %** con los mismos datos |
+| La ocupación del período cuenta las pendientes: 47/168 = **28 %** | Solo M (confirmadas): 31/168 = **18,5 %** con los mismos datos |
+| Las barras de ocupación diaria (Dashboard) y la fila «Ocupación por noche» (Disponibilidad) cuentan las pendientes. Ej.: sábado 28 nov = **42 %** (5/12) | o(j) = (1/s) Σᵢ m_ij usa solo M: sábado 28 nov = **25 %** (3/12) |
+| La ocupación por unidad (Reportes y columna «Ocup.») cuenta las pendientes. Ej.: S-01 = **50 %** (7/14) | u(i) = (1/n) Σⱼ m_ij usa solo M: S-01 = **21 %** (3/14) |
 | Ingreso estimado = confirmadas + pendientes = **$1.024.000** | I = tᵀ·M·f: solo confirmadas (**$668.000** si f = 1). Las pendientes no generan ingreso |
 | Los montos no usan el factor f (aunque se indica "Tarifas +20 %" en temporada alta) | I incluye el vector f |
 | Una sola matriz M con valores 0, 1 y 2 | M y P son dos matrices binarias separadas |
@@ -451,6 +453,8 @@ Se aplicará en la Fase 4. No cambia el modelo: x sigue siendo el teléfono.
 | No hay página Clientes ni botones para confirmar o cancelar | Son funcionalidades obligatorias (gestión de clientes y de estados) |
 
 Además, `CLAUDE.md` pide verificar los cálculos con esos resultados (28 % y $1.024.000), que no coinciden con el modelo, y menciona archivos (`01-dashboard.png`…) con nombres distintos a los subidos.
+
+En resumen, el error afecta **todos** los gráficos e indicadores de ocupación (total del período, o(j) y u(i)), no solo el total.
 
 **Propuesta (no aplicada):** usar los mockups como referencia **visual** (distribución, colores, colores de estado, componentes) y ajustar a la Etapa 2 las reglas de negocio, los datos de ejemplo y los "resultados esperados" de `DISENO.md` y `CLAUDE.md`. Las fórmulas no cambian.
 

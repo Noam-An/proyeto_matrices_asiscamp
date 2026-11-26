@@ -13,11 +13,11 @@ Guía para la Fase 5 (interfaz en Streamlit).
 
 | Archivo | Pantalla | Qué tomar de la imagen | Qué NO tomar (ajustar en Figma cuando se pueda) |
 |---|---|---|---|
-| `Pantalla 1 · Dashboard.png` | Panel principal | 4 tarjetas KPI arriba, gráfico de ocupación diaria, tarjeta de ingreso | Ingreso con pendientes, ocupación con pendientes, "Actividad reciente", "Movimientos de hoy" |
+| `Pantalla 1 · Dashboard.png` | Panel principal | 4 tarjetas KPI arriba, gráfico de ocupación diaria, tarjeta de ingreso | Ingreso con pendientes; barras de ocupación diaria con pendientes (ej.: 28 nov = 42 %; según el modelo, 25 %); "Actividad reciente"; "Movimientos de hoy" |
 | `Pantalla 2 · Reservas.png` | Reservas | Tabla de reservas, etiquetas de estado, filtro por estado | RUT, "Exportar CSV", paginación, columna "Monto" |
-| `Pantalla 3 · Disponibilidad.png` | Calendario | Matriz unidades × noches, colores, leyenda, fila "ocupación por noche" | Ocupación que cuenta pendientes (fila inferior y columna "Ocup.") |
-| `Pantalla 4 · Registrar reserva.png` | Registrar reserva | Dos bloques (cliente / estadía), panel de validación a la derecha, selector Pendiente/Confirmada | RUT, correo, fecha de salida, validación de capacidad |
-| `Pantalla 5 · Reportes.png` | Indicadores | Barras de ocupación por unidad, tarjetas KPI, bloque de clientes nuevos/recurrentes | Dona por estado, ingresos por tipo de unidad, "Ticket promedio", ingreso con pendientes |
+| `Pantalla 3 · Disponibilidad.png` | Calendario | Matriz unidades × noches, colores, leyenda, número de reserva en las celdas, **agrupación de filas en Sitios y Quinchos** con el filtro «Todas / Sitios / Quinchos» | Fila «Ocupación por noche» y columna «Ocup.» con pendientes (ej.: S-01 = 50 %; según el modelo, 21 %) |
+| `Pantalla 4 · Registrar reserva.png` | Registrar reserva | Dos bloques (cliente / estadía), panel de validación a la derecha, selector Pendiente/Confirmada, **resumen con la fecha de salida calculada** | RUT, correo, fecha de salida **como campo de ingreso** (se ingresa k), validación de capacidad |
+| `Pantalla 5 · Reportes.png` | Indicadores | Barras de ocupación por unidad, tarjetas KPI, bloque de clientes nuevos/recurrentes | Ocupación por unidad con pendientes, dona por estado, ingresos por tipo de unidad, "Ticket promedio", ingreso con pendientes |
 | `componentes.png` | Biblioteca de componentes | Botones, campos, etiquetas, avisos | — |
 | *(no hay mockup)* | Clientes | Usar el estilo de la tabla de Reservas | — |
 
@@ -29,8 +29,10 @@ Menú lateral (carpeta `pages/` de Streamlit):
 |---|---|---|
 | Panel principal | `app.py` | Selector de noche j; unidades totales (s), ocupadas (Σᵢ m_ij), **retenidas por pendientes** (Σᵢ p_ij) y disponibles (s − Σᵢ m_ij − Σᵢ p_ij); reservas confirmadas y pendientes; % de ocupación de la temporada; ingreso estimado I; gráficos de o(j) y u(i) |
 | Reservas | `pages/1_Reservas.py` | Tabla del registro con filtro por estado; botones **Confirmar** (solo pendientes) y **Cancelar** (pendientes y confirmadas) |
-| Registrar reserva | `pages/2_Registrar_reserva.py` | Formulario y mensaje de validación de disponibilidad |
-| Disponibilidad | `pages/3_Disponibilidad.py` | Calendario matricial con leyenda |
+| Registrar reserva | `pages/2_Registrar_reserva.py` | Formulario (se ingresa la cantidad de noches k) y mensaje de validación de disponibilidad. El resumen muestra la **fecha de salida calculada** = fecha de llegada + k días (solo informativa, no se guarda) |
+| Disponibilidad | `pages/3_Disponibilidad.py` | Calendario matricial con leyenda; filas agrupadas en Sitios y Quinchos, con filtro «Todas / Sitios / Quinchos» (ver nota) |
+
+> **Nota sobre la agrupación (O-04):** agrupar o filtrar filas es solo una forma de **ver** la matriz y no contradice la O-04, que se refiere a no separar los **indicadores**. Por eso, la fila de ocupación por noche muestra siempre o(j) calculada con **todas** las unidades (s), aunque el filtro muestre solo sitios o solo quinchos. El tipo de cada unidad se lee de `configuracion.py`.
 | Clientes | `pages/4_Clientes.py` | Nombre, teléfono, historial de reservas y clasificación nuevo/recurrente |
 | Reportes | `pages/5_Reportes.py` | Barras de o(j); barras de u(i); **barras apiladas p(j) y 1 − p(j)** por noche («Sin datos» en noches sin ocupación); ingreso I |
 
@@ -86,7 +88,7 @@ En Streamlit se usa la tipografía y el espaciado propios del tema; **no se escr
 | Tarjeta KPI | `st.metric` dentro de `st.columns(4)` y `st.container(border=True)` |
 | Botón primario / secundario | `st.button(type="primary")` / `st.button()`; `st.form_submit_button` en formularios |
 | Campos | `st.text_input` (nombre, teléfono), `st.selectbox` (unidad), `st.date_input` (llegada), `st.number_input` (noches y personas) |
-| Selector Pendiente / Confirmada | `st.radio(horizontal=True)` |
+| Selector Pendiente / Confirmada y filtro Todas / Sitios / Quinchos | `st.radio(horizontal=True)` |
 | Avisos | `st.success` / `st.error` / `st.info` / `st.warning` |
 | Tabla de reservas y clientes | `st.dataframe` |
 | Matriz de disponibilidad | Se decide en la Fase 5. Opción más simple: tabla con 🟩 / 🟥 / 🟨 en cada celda + leyenda |
