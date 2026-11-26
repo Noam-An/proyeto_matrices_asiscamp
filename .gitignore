@@ -1,0 +1,14 @@
+# Entorno virtual (cada integrante crea el suyo)
+venv/
+
+# Archivos que Python genera solo
+__pycache__/
+*.pyc
+
+# Base de datos: se crea al ejecutar (O-18)
+datos/*.db
+
+# Archivos del sistema y del editor
+.DS_Store
+Thumbs.db
+.vscode/

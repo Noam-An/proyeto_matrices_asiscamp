@@ -1,0 +1,794 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 5964
+>>
+stream
+0.5670000000000001 w
+0 G
+0.32 0.83 0.77 rg
+0. 841.8899999999999864 595.2799999999999727 -99.2125984251968589 re
+f
+BT
+/F2 16 Tf
+18.3999999999999986 TL
+1. g
+148.9199999999999591 799.3703149606299121 Td
+(ABPro - Etapa 1: Tabla de Planificacion) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+236.2399999999999523 771.0238582677164914 Td
+(Fisica Mecanica - INACAP) Tj
+ET
+0.94 0.97 1. rg
+56.6929133858267775 725.6695275590550409 481.8941732283464034 -22.677165354330711 re
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.302 g
+62.3622047244094517 711.4962992125983874 Td
+(1. Nombre del Proyecto) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 685.9844881889763428 Td
+(Sistema de automatización para la organización de camping ASISCAMP) Tj
+ET
+0.94 0.97 1. rg
+56.6929133858267775 666.1419685039369369 481.8941732283464034 -22.677165354330711 re
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.302 g
+62.3622047244094517 651.9687401574802834 Td
+(2. Integrantes y Especialidades) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 626.4569291338582389 Td
+(1. Araceli Javiera  Salazar Carrillo - Ingenieria informatica) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 612.2837007874015853 Td
+(2. Katharine Alejandra  Ramos Vega - Ingenieria informatica) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 598.1104724409448181 Td
+(3. Rocío Daniela  Araya Bordones - Ingenieria informatica) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 583.9372440944881646 Td
+(4. María José  Maldonado Vélez - Analista programdor) Tj
+ET
+0.94 0.97 1. rg
+56.6929133858267775 564.0947244094487587 481.8941732283464034 -22.677165354330711 re
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.302 g
+62.3622047244094517 549.9214960629921052 Td
+(3. Tema de Investigacion) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 524.4096850393700606 Td
+(Gestión de la ocupación y las reservas de sitios y quinchos en campings de Coquimbo) Tj
+ET
+0.94 0.97 1. rg
+56.6929133858267775 504.5671653543306547 481.8941732283464034 -22.677165354330711 re
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.302 g
+62.3622047244094517 490.3939370078739444 Td
+(4. Objetivo General) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 464.8821259842518998 Td
+(Diseñar un modelo matemático de ocupación y reservas para los campings de Coquimbo que arriendan) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 450.7088976377952463 Td
+(sitios y quinchos, que a partir de matrices de sitios por noches calcule la ocupación diaria y por sitio,) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 436.5356692913385359 Td
+(estime el ingreso de la temporada y determine la proporción de clientes nuevos y recurrentes, para apoyar) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 422.3624409448818255 Td
+(las decisiones del administrador.) Tj
+ET
+0.94 0.97 1. rg
+56.6929133858267775 402.5199212598424765 481.8941732283464034 -22.677165354330711 re
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.302 g
+62.3622047244094517 388.3466929133857661 Td
+(5. Contexto y Problematica) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 362.8348818897637216 Td
+(Contexto: Campings en la zona de Coquimbo que arriendan sitios y quinchos para visitantes y turistas.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 334.4884251968503008 Td
+(Problema: Los campings gestionan sus reservas, base de clientes y personal de forma manual o con) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 320.3151968503935905 Td
+(herramientas informales, por lo que no cuentan con un registro estructurado de la ocupación por sitio y por) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 306.1419685039369369 Td
+(fecha.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 277.7955118110235162 Td
+(Consecuencias: Riesgo de errores en la asignación de sitios \(dobles reservas\), dificultad para planificar la) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 263.6222834645668627 Td
+(dotación de personal según la demanda, dificultad para estimar con anticipación los ingresos de la) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 249.4490551181102092 Td
+(temporada y riesgo de perder el historial de clientes, lo que limita la toma de decisiones basada en datos.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 221.1025984251967884 Td
+(Solucion Propuesta: Diseñar un modelo matemático matricial implementado en un prototipo de aplicación) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 206.9293700787401349 Td
+(web para automatizar la gestión de reservas, validar disponibilidad, registrar clientes recurrentes y calcular) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 192.7561417322833677 Td
+(indicadores de ocupación e ingresos.) Tj
+ET
+0.94 0.97 1. rg
+56.6929133858267775 172.9136220472439902 481.8941732283464034 -22.677165354330711 re
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.302 g
+62.3622047244094517 158.7403937007873083 Td
+(6. Preguntas de Investigacion) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 133.2285826771652637 Td
+(1. ¿Qué datos de las reservas deben registrarse \(incluyendo el tipo de cliente\) y cómo se representan) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 119.0553543307086102 Td
+(como variables?) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 104.882125984251843 Td
+(2. ¿Cómo se organiza la relación entre sitios y fechas en una matriz para identificar qué está ocupado y) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 90.7088976377951894 Td
+(detectar conflictos de reserva?) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 76.5356692913385359 Td
+(3. ¿Qué cálculos con sumatorias, vectores y matrices permiten obtener la ocupación, la proporción de) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 62.3624409448817687 Td
+(clientes y los ingresos de un período?) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.588 g
+188.1199999999999477 28.3464566929134207 Td
+(Desarrollado para INACAP - Fisica Mecanica | Tutor IA ABPro) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 6909
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 785.1970866141732586 Td
+(4. ¿Cómo se representa en las matrices el estado de una reserva \(confirmada, pendiente o cancelada\) y) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 771.0238582677164914 Td
+(cómo afecta esa decisión a los indicadores de ocupación e ingreso?) Tj
+ET
+0.94 0.97 1. rg
+56.6929133858267775 751.1813385826770855 481.8941732283464034 -22.677165354330711 re
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+0.302 g
+62.3622047244094517 737.0081102362204319 Td
+(7. Propuesta de Producto) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 711.4962992125983874 Td
+(Descripcion: Prototipo de aplicación web donde el administrador ingresa cada reserva mediante un) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 697.3230708661417339 Td
+(formulario. El sistema valida la disponibilidad en una matriz de ocupación, alerta en caso de conflicto,) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 683.1498425196850803 Td
+(actualiza los registros matriciales de ocupación y clientes recurrentes si la reserva está confirmada, y) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 668.9766141732283131 Td
+(presenta un panel con indicadores de gestión y gráficos. El prototipo se trabajará con datos simulados.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 640.6301574803148924 Td
+(Herramienta Tecnologica: Python \(NumPy, Streamlit\), Figma para diseño de mockups y GitHub para) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 626.4569291338582389 Td
+(control de versiones.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 598.1104724409448181 Td
+(Principios aplicados:) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 583.9372440944881646 Td
+(- Relaciones y matriz binaria de ocupación: M  0, 1^\(s  x  n\) -> Representa la relación binaria de ocupación) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 569.7640157480313974 Td
+(entre s sitios y n noches, donde 1 indica ocupado y 0 libre.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 555.5907874015747439 Td
+(- Lógica de conjuntos \(Disponibilidad\): N_\(solicitadas\)  N_\(ocupadas\) = -> Valida que una reserva no) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 541.4175590551180903 Td
+(presente conflictos verificando que la intersección entre las noches solicitadas y las ya ocupadas para un) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 527.2443307086614368 Td
+(sitio sea vacía.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 513.0711023622046696 Td
+(- Tasa de ocupación diaria: o\(j\) = \(1/s\) Suma_\(i=1\)^\(s\) m_\(ij\) -> Calcula la proporción de sitios ocupados) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 498.8978740157479592 Td
+(en una noche específica j sumando sobre las filas de la matriz.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 484.7246456692913057 Td
+(- Tasa de ocupación por sitio: u\(i\) = \(1/n\) Suma_\(j=1\)^\(n\) m_\(ij\) -> Calcula el nivel de ocupación de cada) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 470.5514173228345953 Td
+(sitio i a lo largo de la temporada mediante sumatorias sobre las columnas.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 456.378188976377885 Td
+(- Estimación de ingresos: I = t^T  * M  * f -> Calcula el ingreso total estimado mediante la multiplicación) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 442.2049606299212314 Td
+(matricial entre el vector transpuesto de tarifas por sitio \(t^T\), la matriz de ocupación \(M\) y el vector de) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 428.0317322834645211 Td
+(factores de temporada por noche \(f\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 413.8585039370078107 Td
+(- Proporción de clientes recurrentes: p\(j\) = _\(i=1\)^\(s\) r_\(ij\)Suma_\(i=1\)^\(s\) m_\(ij\) -> Determina la fracción) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 399.6852755905511003 Td
+(de ocupación atribuible a clientes recurrentes para cada noche j, utilizando la matriz R  0, 1^\(s  x  n\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 385.5120472440944468 Td
+(\(donde 1 indica cliente recurrente y 0 nuevo\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 371.3388188976377364 Td
+(- Operaciones matriciales \(Diferencia de matrices\): M - R -> Identifica y separa a los clientes nuevos) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 357.1655905511810261 Td
+(restando la matriz de clientes recurrentes a la matriz general de ocupación.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 328.8191338582676053 Td
+(Procedimiento: El administrador ingresa cada reserva en el formulario \(sitio o quincho, fecha de llegada,) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 314.6459055118109518 Td
+(noches de estadía, estado y tipo de cliente\). Solo se registran las reservas confirmadas. Se calculan las) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 300.4726771653542983 Td
+( n o c h e s   s o l i c i t a d a s   a p l i c a n d o   l a   r e g l a   d e s d e   l a   n o c h e   d e   l l e g a d a   h a s t a   l l e g a d a   +   n o c h e s  "   1 .   E l   s i s t e m a) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 286.2994488188975311 Td
+(compara las noches solicitadas con las noches ocupadas del sitio en la matriz M; si la intersección no es) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 272.1262204724408775 Td
+(vacía, emite un aviso de conflicto. Si no hay conflicto, actualiza la matriz de ocupación M y la matriz de) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 257.952992125984224 Td
+(clientes recurrentes R. Finalmente, calcula la ocupación diaria o\(j\), la ocupación por sitio u\(i\), el ingreso) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 243.7797637795274568 Td
+( e s t i m a d o   d e   l a   t e m p o r a d a   I   =   t@   ·   M   ·   f   y   o b t i e n e   l a   p r o p o r c i ó n   d e   c l i e n t e s   r e c u r r e n t e s   p \( j \)   a   p a r t i r   d e   l a s) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 229.6065354330708033 Td
+(matrices M y R.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 201.2600787401573825 Td
+(Graficas y Funciones: El panel muestra: \(1\) un gráfico de barras de la ocupación diaria o\(j\); \(2\) un gráfico) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 187.086850393700729 Td
+(de barras de la ocupación por sitio u\(i\); \(3\) un gráfico de barras apiladas con la proporción de clientes) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.302 g
+62.3622047244094517 172.9136220472439618 Td
+(nuevos y recurrentes por noche p\(j\); y el ingreso estimado I como indicador numérico.) Tj
+ET
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.588 g
+188.1199999999999477 28.3464566929134207 Td
+(Desarrollado para INACAP - Fisica Mecanica | Tutor IA ABPro) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R ]
+/Count 2
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+20 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 7 0 R
+/F2 8 0 R
+/F3 9 0 R
+/F4 10 0 R
+/F5 11 0 R
+/F6 12 0 R
+/F7 13 0 R
+/F8 14 0 R
+/F9 15 0 R
+/F10 16 0 R
+/F11 17 0 R
+/F12 18 0 R
+/F13 19 0 R
+/F14 20 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+21 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261030013738-03'00')
+>>
+endobj
+22 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000013266 00000 n 
+0000015091 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000006168 00000 n 
+0000006305 00000 n 
+0000013329 00000 n 
+0000013454 00000 n 
+0000013584 00000 n 
+0000013717 00000 n 
+0000013855 00000 n 
+0000013979 00000 n 
+0000014108 00000 n 
+0000014240 00000 n 
+0000014376 00000 n 
+0000014504 00000 n 
+0000014631 00000 n 
+0000014760 00000 n 
+0000014893 00000 n 
+0000014995 00000 n 
+0000015341 00000 n 
+0000015427 00000 n 
+trailer
+<<
+/Size 23
+/Root 22 0 R
+/Info 21 0 R
+/ID [ <8E0D1155944DC06A16D3B97AD2937FD4> <8E0D1155944DC06A16D3B97AD2937FD4> ]
+>>
+startxref
+15531
+%%EOF
