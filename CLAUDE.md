@@ -9,6 +9,18 @@ Stack: Python + NumPy + Streamlit + SQLite. Ver `README.md` y `docs/fase1_planif
 - Las observaciones de la sección 4 del README no se aplican sin aprobación del equipo; las inconsistencias nuevas se registran con el siguiente ID (O-27, …).
 - Código de nivel de 1.º–2.º año: funciones, listas, diccionarios, `for`/`if`, NumPy. Sin clases innecesarias, sin CSS personalizado, sin librerías extra. Pruebas con `assert`.
 - Se trabaja por fases y se espera la aprobación del equipo antes de pasar a la siguiente.
+- Enseñar, no solo entregar código: explicar el problema y la lógica antes del código, explicar cada función (qué recibe y qué devuelve) y cerrar cada paso con preguntas de comprensión.
+
+## Reglas técnicas
+
+- **SQL solo en `base_datos.py`**: una sola tabla (`reservas`), solo `CREATE TABLE`, `INSERT`, `SELECT` y `UPDATE`, siempre con parámetros (`?`), nunca concatenando textos y **sin `DELETE`** (una cancelada se marca «cancelada»).
+- **Los módulos de lógica no importan Streamlit** (`matrices.py`, `indicadores.py`, `reservas.py`, `clientes.py`, `base_datos.py`). Reciben y devuelven datos de Python y arreglos de NumPy.
+- **Numeración desde 1 → desde 0 solo en `numero_a_indice()` de `matrices.py`.** La tabla, la interfaz y el resto del código usan sitio y noche desde 1.
+- **M, P y R no se guardan**: se reconstruyen desde la tabla `reservas` (única fuente de verdad, O-18). Al guardar: validar → escribir en SQLite → actualizar las matrices.
+- **Antes de validar una reserva nueva, volver a leer la tabla** y reconstruir M y P (O-22).
+- **Parámetros del camping en `configuracion.py`** (fecha de inicio, unidades, t, f), no en la base de datos.
+- **Teléfono**: obligatorio, 9 dígitos, guardado como `+56XXXXXXXXX` (O-21). **Tipo de cliente c**: se calcula una vez al confirmar y se guarda en `tipo_cliente` (O-01).
+- Pruebas: `python -m pruebas.prueba_modelo` desde la carpeta del proyecto, con el entorno virtual activado.
 
 ## Diseño de la interfaz
 
