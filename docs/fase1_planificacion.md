@@ -2,7 +2,7 @@
 
 > Documento de trabajo del equipo. **Todavía no se programa ninguna funcionalidad.**
 > Fuentes: Etapa 1 (Tabla de Planificación), Etapa 2 (Uso de Evidencias) y README (sección 4, O-01 a O-19).
-> Estado: **aprobado por el equipo** (26-11-2026). Decisiones aprobadas: estructura de carpetas, O-22, parámetros simulados y orden de los archivos de referencia (sección 8, puntos 1, 2, 4 y 6). Quedan abiertos O-21 y la organización en GitHub.
+> Estado: **aprobado por el equipo** (26-11-2026). Decisiones aprobadas: estructura de carpetas, O-22, parámetros simulados y orden de los archivos de referencia (sección 8, puntos 1, 2, 4 y 6). O-21 se decidió en la Fase 2 (teléfono obligatorio, guardado como `+56` + 9 dígitos). GitHub: se trabaja por turnos directamente en `main` (README, sección 9).
 
 ---
 

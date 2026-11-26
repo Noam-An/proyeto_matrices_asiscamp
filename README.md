@@ -105,11 +105,12 @@ Notas de implementación provisoria (no resuelven la observación):
 | O-18 | Persistencia de datos y fuente única | Modelo / documento | Media | Pendiente de revisión (decisión: SQLite simple) |
 | O-19 | Noche de llegada depende de la fecha de inicio | Implementación | Baja | Pendiente de revisión |
 | O-20 | p(j) en noches sin ocupación: la Etapa 2 permite mostrar 0 | Documento | Media | Pendiente de revisión |
-| O-21 | Formato y validación del teléfono | Modelo / implementación | Media | Pendiente de revisión |
+| O-21 | Formato y validación del teléfono | Modelo / implementación | Media | Pendiente de revisión (decisión: obligatorio, formato +56 + 9 dígitos) |
 | O-22 | Matrices de la sesión desactualizadas (varias pestañas) | Implementación | Media | Pendiente de revisión (decisión: releer la tabla antes de validar) |
 | O-23 | Indicadores del panel no definidos en las Etapas | Documento | Baja | Pendiente de revisión |
 | O-24 | Criterio para los valores de t y f | Documento | Baja | Pendiente de revisión |
 | O-25 | Nombre del proyecto distinto entre la Etapa 1 y la Etapa 2 | Forma | Baja | Pendiente de revisión |
+| O-26 | Los mockups de Figma contradicen el modelo matemático | Diseño / modelo | Alta | Pendiente de revisión (decisión: mockups solo como referencia visual) |
 
 ---
 
@@ -374,7 +375,16 @@ Texto propuesto para la Etapa 3:
 
 **Propuesta (no aplicada):** exigir el teléfono (no vacío) y guardarlo solo con dígitos, en un formato único (por ejemplo, 9 dígitos sin `+56` ni espacios).
 
-**Estado:** Pendiente de revisión.
+**Decisión del equipo (Fase 2):**
+
+- El teléfono es **obligatorio**.
+- Se escribe con sus 9 dígitos (por ejemplo, `912345678`); se quitan los espacios y otros símbolos.
+- Se guarda en la columna `telefono` con el código de país agregado: `+56912345678`. Así, un mismo cliente siempre tiene el mismo texto y la comparación para calcular c funciona.
+- Si no quedan exactamente 9 dígitos, la reserva no se registra y se muestra un mensaje.
+
+Se aplicará en la Fase 4. No cambia el modelo: x sigue siendo el teléfono.
+
+**Estado:** Pendiente de revisión (decisión tomada; falta incorporarla al documento en la Etapa 3).
 
 ### O-22. Matrices de la sesión desactualizadas (varias pestañas)
 
@@ -420,6 +430,34 @@ Texto propuesto para la Etapa 3:
 
 **Estado:** Pendiente de revisión.
 
+### O-26. Los mockups de Figma contradicen el modelo matemático
+
+**Origen:** `docs/mockups/` (5 pantallas y `DISENO.md`). Detectada al revisar los mockups.
+
+**Problema:** el estilo visual de los mockups es adecuado, pero sus reglas de negocio y sus datos de ejemplo no siguen la Etapa 2 ni las decisiones del equipo:
+
+| Mockup / `DISENO.md` | Modelo (Etapa 2) o decisión del equipo |
+|---|---|
+| La ocupación cuenta las pendientes: 47/168 = **28 %** | o(j) usa solo M (confirmadas): 31/168 = **18,5 %** con los mismos datos |
+| Ingreso estimado = confirmadas + pendientes = **$1.024.000** | I = tᵀ·M·f: solo confirmadas (**$668.000** si f = 1). Las pendientes no generan ingreso |
+| Los montos no usan el factor f (aunque se indica "Tarifas +20 %" en temporada alta) | I incluye el vector f |
+| Una sola matriz M con valores 0, 1 y 2 | M y P son dos matrices binarias separadas |
+| El cliente se identifica por el **RUT**; recurrente = "RUT con más de una reserva" (cuenta pendientes) | Se identifica por el **teléfono** (O-21); c se calcula al confirmar, contando solo las confirmadas (O-01) |
+| No aparece el gráfico de barras apiladas p(j) / 1 − p(j) por noche | Es uno de los 3 gráficos de la Etapa 1 |
+| Se valida la capacidad ("4 de 6 personas") | O-03 sigue abierta: no se valida |
+| Ingresos e indicadores separados por sitios y quinchos | O-04: misma lógica, sin separar indicadores (mejora futura) |
+| Campos RUT, correo y fecha de salida | La tabla `reservas` no tiene RUT ni correo; el formulario pide la cantidad de noches k |
+| Período 26 nov – 9 dic 2026, 12 unidades y tarifas propias | Parámetros simulados aprobados: enero 2027, n = 31, 8 sitios + 2 quinchos |
+| No hay página Clientes ni botones para confirmar o cancelar | Son funcionalidades obligatorias (gestión de clientes y de estados) |
+
+Además, `CLAUDE.md` pide verificar los cálculos con esos resultados (28 % y $1.024.000), que no coinciden con el modelo, y menciona archivos (`01-dashboard.png`…) con nombres distintos a los subidos.
+
+**Propuesta (no aplicada):** usar los mockups como referencia **visual** (distribución, colores, colores de estado, componentes) y ajustar a la Etapa 2 las reglas de negocio, los datos de ejemplo y los "resultados esperados" de `DISENO.md` y `CLAUDE.md`. Las fórmulas no cambian.
+
+**Decisión del equipo:** se aprueba la propuesta. Los mockups son solo referencia visual; se corrigieron `DISENO.md` y `CLAUDE.md` para que sigan la Etapa 2. Se agrega la página Clientes y los botones Confirmar y Cancelar. Lo que está fuera del alcance queda como mejora futura (sección 12). Las imágenes de Figma se ajustarán cuando el equipo pueda.
+
+**Estado:** Pendiente de revisión (decisión tomada; las imágenes de Figma aún muestran la versión anterior).
+
 ---
 
 ## 5. Tecnologías utilizadas
@@ -456,10 +494,13 @@ proyeto_matrices_asiscamp/
 ├── app.py                  # Interfaz: Panel principal (punto de entrada de Streamlit)
 ├── estado_app.py           # Interfaz: carga inicial de st.session_state
 ├── pages/                  # Interfaz: una página por sección (menú lateral automático)
-│   ├── 1_Reservas.py
-│   ├── 2_Calendario.py
-│   ├── 3_Clientes.py
-│   └── 4_Indicadores.py
+│   ├── 1_Reservas.py       # Tabla del registro; botones Confirmar y Cancelar
+│   ├── 2_Registrar_reserva.py
+│   ├── 3_Disponibilidad.py # Calendario matricial
+│   ├── 4_Clientes.py
+│   └── 5_Reportes.py       # Indicadores y gráficos
+├── .streamlit/
+│   └── config.toml         # Tema de colores tomado de los mockups (sin CSS)
 │
 ├── datos/
 │   └── asiscamp.db         # Se crea al ejecutar. NO se sube a GitHub
@@ -468,7 +509,7 @@ proyeto_matrices_asiscamp/
 │   └── prueba_reservas.py  # Validaciones, estados, clasificación y persistencia
 └── docs/
     ├── fase1_planificacion.md
-    ├── mockups/            # Imágenes exportadas desde Figma (antes de la Fase 5)
+    ├── mockups/            # Imágenes de Figma + DISENO.md (referencia visual, O-26)
     └── referencia/         # Etapa 1 (PDF) y Etapa 2 (DOCX)
 ```
 
@@ -536,11 +577,14 @@ Flujo: **tabla `reservas` → matrices M, P, R → indicadores**.
 
 | Sección | Qué hace | Elementos del modelo |
 |---|---|---|
-| Panel principal | Unidades (sitios y quinchos) totales, ocupadas, retenidas y disponibles en la noche elegida; reservas confirmadas y pendientes; % de ocupación de la temporada; ingreso estimado; gráficos de ocupación | s, Σᵢ m_ij, Σᵢ p_ij, o(j), u(i), I |
-| Reservas | Formulario (nombre, teléfono, unidad, fecha de llegada, noches, personas, estado), validación y registro; confirmar o cancelar | N_solicitadas, N_ocupadas, a + k − 1 ≤ n, transiciones de estado |
-| Calendario | Matriz unidades × noches: 🟩 disponible, 🟥 confirmada, 🟨 pendiente, con leyenda | M y P |
+| Panel principal | Unidades (sitios y quinchos) totales, ocupadas, retenidas por pendientes y disponibles en la noche elegida; reservas confirmadas y pendientes; % de ocupación de la temporada; ingreso estimado (solo confirmadas); gráficos de ocupación | s, Σᵢ m_ij, Σᵢ p_ij, o(j), u(i), I |
+| Reservas | Tabla del registro con filtro por estado; botones Confirmar y Cancelar | Transiciones de estado |
+| Registrar reserva | Formulario (nombre, teléfono, unidad, fecha de llegada, noches, personas, estado), validación y registro | N_solicitadas, N_ocupadas, a + k − 1 ≤ n |
+| Disponibilidad | Matriz unidades × noches: verde disponible, rojo confirmada, amarillo pendiente, con leyenda | M y P |
 | Clientes | Nombre, teléfono, historial de reservas y clasificación nuevo/recurrente | c, R |
-| Indicadores | Barras de o(j) y u(i); barras apiladas p(j) y 1 − p(j) («Sin datos» si no hay ocupación); ingreso I | o(j), u(i), p(j), M − R, I |
+| Reportes | Barras de o(j) y u(i); barras apiladas p(j) y 1 − p(j) («Sin datos» si no hay ocupación); ingreso I | o(j), u(i), p(j), M − R, I |
+
+La distribución y los colores siguen los mockups de Figma (`docs/mockups/`), usados solo como referencia visual (O-26).
 
 El tipo de cliente no se ingresa: el sistema lo deriva del teléfono. Todos los indicadores se calculan desde las matrices o el registro, nunca se ingresan a mano.
 
@@ -557,6 +601,18 @@ pip install -r requirements.txt
 ```
 
 Versiones fijadas en `requirements.txt`: NumPy 2.5.5 y Streamlit 1.67.0.
+
+### Trabajo en equipo con Git (por turnos en `main`)
+
+El equipo trabaja **por turnos**, directamente en la rama `main`. Solo una integrante modifica el código a la vez.
+
+```bash
+git pull                          # 1. ANTES de empezar: traer lo último que subió el equipo
+# ... trabajar y probar ...
+git add .                         # 2. Preparar los cambios
+git commit -m "Describe el cambio"  # 3. Guardarlos con un mensaje claro
+git push                          # 4. Subirlos y avisar al equipo que el turno terminó
+```
 
 ## 10. Instrucciones de ejecución
 
@@ -611,7 +667,8 @@ Este caso se convierte en una prueba automática con `assert` (Fase 3).
 - Los datos se guardan en SQLite (ver O-18); en Streamlit Community Cloud el archivo `.db` se reinicia con el servidor. Para varios administradores a la vez se necesitaría una base de datos en un servidor (mejora futura).
 - Las pendientes no vencen solas: el administrador las confirma o cancela a mano (ver O-02).
 - No se valida la capacidad de los sitios (ver O-03).
-- El teléfono se compara como texto exacto, sin normalizar su formato (ver O-21).
+- Solo se aceptan teléfonos chilenos de 9 dígitos, guardados como `+56XXXXXXXXX` (ver O-21).
 - La app está pensada para un solo administrador y una sola pestaña abierta (ver O-22).
+- Mejoras futuras que aparecen en los mockups pero quedan fuera del alcance (O-26): inicio de sesión y perfil, notificaciones, actividad reciente y movimientos del día, exportar CSV o reportes, ticket promedio e indicadores separados por tipo de unidad.
 - La fecha de inicio de la temporada no debe cambiarse con reservas cargadas (ver O-19).
 - Las observaciones de la sección 4 (O-01 a O-25) quedan pendientes para la retrospectiva de la Etapa 3.
