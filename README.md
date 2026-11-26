@@ -382,8 +382,9 @@ Texto propuesto para la Etapa 3:
 - Se escribe con sus 9 dígitos (por ejemplo, `912345678`); se quitan los espacios y otros símbolos.
 - Se guarda en la columna `telefono` con el código de país agregado: `+56912345678`. Así, un mismo cliente siempre tiene el mismo texto y la comparación para calcular c funciona.
 - Si no quedan exactamente 9 dígitos, la reserva no se registra y se muestra un mensaje.
+- **Ajuste aprobado (Fase 4):** si quedan 11 dígitos que empiezan con 56 (el número se copió con el código de país, como lo muestra WhatsApp: `+56 9 1234 5678`), se quita el 56 y se siguen las reglas anteriores. Lo guardado es igual (`+56912345678`), así que el cálculo de c no cambia.
 
-Se aplicará en la Fase 4. No cambia el modelo: x sigue siendo el teléfono.
+Aplicado en la Fase 4 (`clientes.normalizar_telefono`). No cambia el modelo: x sigue siendo el teléfono.
 
 **Estado:** Pendiente de revisión (decisión tomada; falta incorporarla al documento en la Etapa 3).
 
@@ -642,7 +643,7 @@ git push                          # 4. Subirlos y avisar al equipo que el turno 
 Con el entorno virtual activado:
 
 ```bash
-python datos_simulados.py          # Crea datos/asiscamp.db con 17 reservas simuladas (solo si está vacía)
+python datos_simulados.py          # Crea datos/asiscamp.db con 36 reservas simuladas (solo si está vacía)
 streamlit run app.py               # Abre la aplicación en el navegador (http://localhost:8501)
 python -m pruebas.prueba_modelo    # Pruebas del modelo (caso I = 70.000, disponibilidad, indicadores)
 python -m pruebas.prueba_reservas  # Pruebas de reservas, estados, clientes y SQLite (usa una base aparte)
@@ -686,7 +687,7 @@ Este caso se convierte en una prueba automática con `assert` (Fase 3).
 - Los datos se guardan en SQLite (ver O-18); en Streamlit Community Cloud el archivo `.db` se reinicia con el servidor. Para varios administradores a la vez se necesitaría una base de datos en un servidor (mejora futura).
 - Las pendientes no vencen solas: el administrador las confirma o cancela a mano (ver O-02).
 - No se valida la capacidad de los sitios (ver O-03).
-- Solo se aceptan teléfonos chilenos de 9 dígitos, guardados como `+56XXXXXXXXX` (ver O-21).
+- Solo se aceptan teléfonos chilenos de 9 dígitos (con o sin `+56`), guardados como `+56XXXXXXXXX` (ver O-21).
 - La app está pensada para un solo administrador y una sola pestaña abierta (ver O-22).
 - Mejoras futuras que aparecen en los mockups pero quedan fuera del alcance (O-26): inicio de sesión y perfil, notificaciones, actividad reciente y movimientos del día, exportar CSV o reportes, ticket promedio e indicadores separados por tipo de unidad.
 - La fecha de inicio de la temporada no debe cambiarse con reservas cargadas (ver O-19).

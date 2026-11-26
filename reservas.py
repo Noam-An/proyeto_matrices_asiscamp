@@ -79,21 +79,25 @@ def actualizar_matrices(M, P, R, reserva, estado_anterior, estado_nuevo):
     elif estado_anterior == "confirmada" and estado_nuevo == "cancelada":
         matrices.marcar_noches(M, sitio, a, k, 0)          # m_ij = 0
         matrices.marcar_noches(R, sitio, a, k, 0)          # r_ij = 0
-    # "nueva" -> "cancelada" (solo pasa al reconstruir): no se marca nada.
+    # "nueva" -> "cancelada" no existe en la Etapa 2: reconstruir_matrices salta las canceladas.
 
 
 def reconstruir_matrices(lista_reservas, s, n):
     """Arma M, P y R desde cero a partir de la lista de reservas de la tabla.
 
-    Cada reserva se aplica como si fuera "nueva" pasando a su estado actual:
-    las confirmadas van a M y R, las pendientes a P y las canceladas no se marcan.
+    Cada reserva activa se aplica como si fuera "nueva" pasando a su estado actual:
+    las confirmadas van a M y R, y las pendientes a P.
     Devuelve: M, P y R (tres matrices s × n).
     """
     M = matrices.crear_matriz_vacia(s, n)
     P = matrices.crear_matriz_vacia(s, n)
     R = matrices.crear_matriz_vacia(s, n)
     for reserva in lista_reservas:
-        actualizar_matrices(M, P, R, reserva, "nueva", reserva["estado"])
+        # Una cancelada no ocupa celdas: se salta. Si se aplicara como "cancelar" (poner ceros),
+        # podría borrar las celdas de otra reserva que después tomó esas mismas noches,
+        # y el resultado dependería del orden de la lista.
+        if reserva["estado"] != "cancelada":
+            actualizar_matrices(M, P, R, reserva, "nueva", reserva["estado"])
     return M, P, R
 
 
@@ -125,7 +129,7 @@ def validar_datos(nombre, telefono, sitio, fecha_llegada, noches, estado):
         errores.append("Ingrese el nombre del cliente.")
 
     if clientes.normalizar_telefono(telefono) is None:
-        errores.append("El teléfono debe tener 9 dígitos, por ejemplo 912345678.")
+        errores.append("El teléfono debe tener 9 dígitos, por ejemplo 912345678 o +56 9 1234 5678.")
 
     if type(sitio) != int or sitio < 1 or sitio > s:
         errores.append("La unidad elegida no existe.")

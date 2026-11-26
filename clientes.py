@@ -8,6 +8,8 @@ def normalizar_telefono(texto):
     """Deja el teléfono en un formato único (O-21): "+56" + 9 dígitos.
 
     Quita espacios, guiones y cualquier símbolo, y se queda solo con los dígitos.
+    Si quedan 11 dígitos que empiezan con 56 (el número se copió con el código de país,
+    como lo muestra WhatsApp: "+56 9 1234 5678"), se quita el 56.
     Recibe: el texto que escribió el administrador, por ejemplo "9 1234 5678".
     Devuelve: "+56912345678", o None si no quedan exactamente 9 dígitos.
     """
@@ -15,6 +17,8 @@ def normalizar_telefono(texto):
     for caracter in texto:
         if caracter.isdigit():          # isdigit() es True para "0" a "9"
             digitos = digitos + caracter
+    if len(digitos) == 11 and digitos.startswith("56"):
+        digitos = digitos[2:]           # [2:] = desde la posición 2 hasta el final (quita "56")
     if len(digitos) != 9:
         return None
     return "+56" + digitos

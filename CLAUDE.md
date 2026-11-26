@@ -20,7 +20,7 @@ Stack: Python + NumPy + Streamlit + SQLite. Ver `README.md` y `docs/fase1_planif
 - **M, P y R no se guardan**: se reconstruyen desde la tabla `reservas` (única fuente de verdad, O-18). Al guardar: validar → escribir en SQLite → actualizar las matrices.
 - **Antes de validar una reserva nueva, volver a leer la tabla** y reconstruir M y P (O-22).
 - **Parámetros del camping en `configuracion.py`** (fecha de inicio, unidades, t, f), no en la base de datos.
-- **Teléfono**: obligatorio, 9 dígitos, guardado como `+56XXXXXXXXX` (O-21). **Tipo de cliente c**: se calcula una vez al confirmar y se guarda en `tipo_cliente` (O-01).
+- **Teléfono**: obligatorio, 9 dígitos (se acepta también con `+56` adelante), guardado como `+56XXXXXXXXX` (O-21). **Tipo de cliente c**: se calcula una vez al confirmar y se guarda en `tipo_cliente` (O-01).
 - Pruebas: `python -m pruebas.prueba_modelo` desde la carpeta del proyecto, con el entorno virtual activado.
 
 ## Diseño de la interfaz

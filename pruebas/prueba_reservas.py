@@ -63,7 +63,11 @@ def prueba_telefono():
     assert clientes.normalizar_telefono("9-1234-5678") == "+56912345678"
     assert clientes.normalizar_telefono("9123") is None
     assert clientes.normalizar_telefono("") is None
-    print("OK  teléfono: obligatorio, 9 dígitos, guardado como +56XXXXXXXXX (O-21)")
+    # Copiado desde WhatsApp, con el código de país: se acepta y se guarda igual.
+    assert clientes.normalizar_telefono("+56 9 1234 5678") == "+56912345678"
+    assert clientes.normalizar_telefono("56912345678") == "+56912345678"
+    assert clientes.normalizar_telefono("+57 9 1234 5678") is None       # 11 dígitos, pero no empieza con 56
+    print("OK  teléfono: obligatorio, 9 dígitos (o +56 + 9), guardado como +56XXXXXXXXX (O-21)")
 
 
 def prueba_validaciones():
@@ -258,6 +262,19 @@ def prueba_reconstruccion_coincide_con_la_tabla():
     print("OK  M, P y R reconstruidas desde SQLite coinciden con la tabla")
 
 
+def prueba_cancelada_no_borra_otra_reserva():
+    # A se canceló; después B tomó las mismas noches (sitio 4, noches 10–12).
+    # Sin importar el orden de la lista, B debe seguir en M (si no, habría una doble reserva).
+    A = {"sitio": 4, "noche_llegada": 10, "noches": 3, "tipo_cliente": 0, "estado": "cancelada"}
+    B = {"sitio": 4, "noche_llegada": 10, "noches": 3, "tipo_cliente": 1, "estado": "confirmada"}
+    for lista in [[A, B], [B, A]]:
+        M, P, R = reservas.reconstruir_matrices(lista, 10, 31)
+        assert list(M[3, 9:12]) == [1, 1, 1]          # filas/columnas de NumPy: sitio 4 -> 3, noches 10–12 -> 9..11
+        assert list(R[3, 9:12]) == [1, 1, 1]
+        assert M.sum() == 3
+    print("OK  una cancelada no borra las celdas de otra reserva (en cualquier orden)")
+
+
 def prueba_transiciones_igual_a_reconstruir():
     # Aplicar las transiciones paso a paso debe dar lo mismo que reconstruir desde la tabla.
     base_nueva()
@@ -282,31 +299,39 @@ def prueba_transiciones_igual_a_reconstruir():
 def prueba_datos_simulados():
     if os.path.exists(RUTA_PRUEBA):
         os.remove(RUTA_PRUEBA)
-    assert datos_simulados.cargar_datos_simulados(RUTA_PRUEBA) == 17
+    assert datos_simulados.cargar_datos_simulados(RUTA_PRUEBA) == 36
     assert datos_simulados.cargar_datos_simulados(RUTA_PRUEBA) == 0     # base no vacía: no carga de nuevo
 
     lista, M, P, R = reservas.cargar_matrices(RUTA_PRUEBA)
     conteo = {"confirmada": 0, "pendiente": 0, "cancelada": 0}
     for reserva in lista:
         conteo[reserva["estado"]] = conteo[reserva["estado"]] + 1
-    # Al cargar: 12 confirmadas y 5 pendientes. Luego: 1 pendiente y 1 confirmada se cancelan,
-    # y 1 pendiente se confirma -> 12 confirmadas, 3 pendientes y 2 canceladas.
-    assert conteo == {"confirmada": 12, "pendiente": 3, "cancelada": 2}
+    # Se crean 31 confirmadas y 5 pendientes. Se cancelan 1 pendiente (Javiera) y
+    # 2 confirmadas (Tomás y Martina), y 1 pendiente se confirma (Lucas A).
+    assert conteo == {"confirmada": 30, "pendiente": 3, "cancelada": 3}
     verificar_propiedades(M, P, R)
+
+    # Ocupación de la temporada entre 40 % y 60 %.
+    ocupacion = indicadores.ocupacion_temporada(M)
+    assert ocupacion >= 0.4 and ocupacion <= 0.6
 
     # Lucas Araya: A (pendiente, creada antes) quedó recurrente al confirmarse después de B.
     lucas = clientes.historial_cliente("+56912345612", lista)
     assert lucas[0]["estado"] == "confirmada" and lucas[0]["tipo_cliente"] == 1
     assert lucas[1]["tipo_cliente"] == 0
 
-    # Hay noches sin ocupación (por ejemplo, la 20): p(j) = «Sin datos».
+    # Solo las noches 19 y 20 no tienen ocupación: p(j) = «Sin datos».
     p = indicadores.proporcion_recurrentes(M, R)
-    assert p[19] is None
+    sin_datos = []
+    for j in range(len(p)):
+        if p[j] is None:
+            sin_datos.append(j + 1)          # se muestra con numeración desde 1
+    assert sin_datos == [19, 20]
 
     # El ingreso se puede calcular con t y f de la configuración.
     I = indicadores.ingreso_estimado(np.array(configuracion.TARIFAS), M, np.array(configuracion.FACTORES))
     assert I > 0
-    print("OK  datos simulados: 17 reservas, todos los estados, caso O-01 y noche «Sin datos»")
+    print("OK  datos simulados: 36 reservas, ~44 % de ocupación, caso O-01 y noches 19–20 «Sin datos»")
 
 
 prueba_fecha_a_noche()
@@ -322,6 +347,7 @@ prueba_clasificacion_recurrente()
 prueba_pendiente_antigua_confirmada_despues()
 prueba_lista_de_clientes()
 prueba_reconstruccion_coincide_con_la_tabla()
+prueba_cancelada_no_borra_otra_reserva()
 prueba_transiciones_igual_a_reconstruir()
 prueba_datos_simulados()
 
