@@ -20,11 +20,11 @@
 
 | Elemento | Dónde |
 |---|---|
-| Prototipo funcional (6 páginas) | `streamlit run app.py` |
+| Prototipo funcional (7 páginas) | `streamlit run app.py` |
 | Modelo matemático en NumPy (M, P, R, o(j), u(i), I, p(j), M − R) | `matrices.py`, `indicadores.py` |
 | Registro de reservas en SQLite (única fuente de verdad) | `base_datos.py`, `datos/asiscamp.db` |
 | 36 reservas simuladas de un camping de Coquimbo | `datos_simulados.py` |
-| 37 pruebas automáticas con `assert` | `python -m pruebas.todas` · cobertura en README, sección 10.1 |
+| 39 pruebas automáticas con `assert` | `python -m pruebas.todas` · cobertura en README, sección 10.1 |
 | Observaciones para la retrospectiva (O-01 a O-27) | README, sección 4 · resumen en la sección 7 de este documento |
 | Guion de demostración con valores exactos | [guion_demo.md](guion_demo.md) |
 | Capturas de pantalla | [capturas/](capturas/) |
@@ -92,9 +92,9 @@ Propuesta: cada bloque tiene una responsable, que lo presenta y responde primero
 
 | Bloque | Responsable | Qué presenta (3 a 4 min) | Archivos que debe dominar | Preguntas (sección 5) |
 |---|---|---|---|---|
-| **A. Modelo y NumPy** | ______________ | M, P y R; N_solicitadas ∩ N_ocupadas = ∅; o(j), u(i), I = tᵀ·M·f, p(j), M − R; caso I = 70.000; numeración desde 1 vs. desde 0 | `matrices.py`, `indicadores.py`, `configuracion.py` | A1–A10 |
+| **A. Modelo y NumPy** | ______________ | M, P y R; N_solicitadas ∩ N_ocupadas = ∅; o(j), u(i), I = tᵀ·M·f, p(j), M − R; caso I = 70.000; numeración desde 1 vs. desde 0 | `matrices.py`, `indicadores.py`, `configuracion.py` | A1–A11 |
 | **B. Reservas y SQLite** | ______________ | Tabla `reservas` como única fuente de verdad; estados y transiciones; tipo de cliente; teléfono; validaciones | `base_datos.py`, `reservas.py`, `clientes.py`, `datos_simulados.py` | B1–B10 |
-| **C. Interfaz** | ______________ | Recorrido por las 6 páginas (guion de demostración); `session_state` y `st.rerun()`; mockups de Figma como referencia visual; pandas solo para mostrar | `app.py`, `estado_app.py`, `paginas/` | C1–C10 |
+| **C. Interfaz** | ______________ | Recorrido por las 7 páginas (guion de demostración), incluida *Modelo matemático*; `session_state` y `st.rerun()`; mockups de Figma como referencia visual; pandas solo para mostrar | `app.py`, `estado_app.py`, `paginas/` | C1–C12 |
 | **D. Pruebas y retrospectiva** | ______________ | Pruebas con `assert` y AppTest; errores encontrados; observaciones O-01 a O-27 para la Etapa 3 | `pruebas/`, README sección 4 | D1–D8 |
 
 **Orden sugerido:** A (el modelo es la base) → B (cómo se guardan las reservas) → C (demo en vivo) → D (pruebas y lo que queda para la Etapa 3).
@@ -112,7 +112,7 @@ git pull                                  # traer la última versión (trabajo p
 python -m venv venv                       # solo la primera vez
 venv\Scripts\activate
 pip install -r requirements.txt
-python -m pruebas.todas                   # deben pasar las 37 pruebas
+python -m pruebas.todas                   # deben pasar las 39 pruebas
 del datos\asiscamp.db                     # si existe (en macOS/Linux: rm datos/asiscamp.db)
 python datos_simulados.py
 streamlit run app.py
@@ -135,7 +135,7 @@ Luego seguir el [guion de demostración](guion_demo.md) completo y anotar abajo 
 
 ### 4.3. Registro del ensayo
 
-| Integrante | Fecha | ¿Pasaron las 37 pruebas? | ¿El guion coincidió? | Problemas encontrados |
+| Integrante | Fecha | ¿Pasaron las 39 pruebas? | ¿El guion coincidió? | Problemas encontrados |
 |---|---|---|---|---|
 | | | | | |
 | | | | | |
@@ -179,6 +179,9 @@ Si t no tiene s valores o f no tiene n, la multiplicación daría un error difí
 
 **A10. ¿Por qué `float(...)` en `proporcion_recurrentes`?**
 La división de dos números de NumPy da un número de tipo NumPy. `float()` lo convierte en un número normal de Python, igual al que devuelve la versión con `for`, para que la comparación entre ambas versiones sea directa.
+
+**A11. ¿Qué hace `.all()` en `cumple_condiciones`?**
+`R <= M` compara las dos matrices **celda por celda** y da otra matriz del mismo tamaño con `True` o `False`. `.all()` devuelve `True` solo si **todas** sus celdas son `True`; basta un `False` para que dé `False`. Así, `(R <= M).all()` responde en una línea «¿se cumple r_ij ≤ m_ij en todas las celdas?», y `(M + P <= 1).all()` responde «¿se cumple m_ij + p_ij ≤ 1 en todas?» (`matrices.cumple_condiciones`, con su prueba en `prueba_modelo.py`).
 
 ### Bloque B · Reservas y SQLite
 
@@ -244,13 +247,19 @@ Solo como referencia **visual** (O-26): colores, distribución y componentes. Su
 **C10. ¿Por qué la fila o(j) del calendario no cambia al filtrar «Quinchos»?**
 El filtro solo cambia qué filas se **ven**. o(j) se calcula siempre con las 10 unidades; separar indicadores por tipo de unidad no está aprobado (O-04).
 
+**C11. ¿Dónde se ven las matrices del modelo en la app?**
+En la página **Modelo matemático** (última del menú). Tiene una pestaña por matriz (M, P, R y M − R) con sus 0 y 1: filas = unidades S-01 … Q-02, columnas = noches 1 … 31, y las celdas con 1 en verde. Bajo cada una está su definición de la Etapa 2 y cuántas celdas valen 1 (con los datos simulados: M = 137, P = 9, R = 43 y M − R = 94 de 310). Al final aparecen las dos condiciones con ✅. El calendario de *Disponibilidad* no es una matriz del modelo: **combina** M (rojo) y P (amarillo) y escribe el número de reserva. En la demostración se ve cómo una reserva confirmada cambia celdas de M de 0 a 1 (guion, pasos 1 y 3).
+
+**C12. ¿Qué hace `st.tabs`?**
+Crea pestañas: `pestana_m, pestana_p, pestana_r, pestana_nuevos = st.tabs(["M", "P", "R", "M − R"])` devuelve una «caja» por pestaña, y lo que se escribe dentro de `with pestana_m:` aparece solo al hacer clic en esa pestaña. Streamlit envía el contenido de todas a la vez; cambiar de pestaña no vuelve a ejecutar el script.
+
 ### Bloque D · Pruebas y retrospectiva
 
 **D1. ¿Cómo funcionan las pruebas con `assert`?**
 `assert condición` no hace nada si la condición es verdadera, y detiene el programa con `AssertionError` si es falsa. Cada prueba prepara datos, llama a una función y comprueba el resultado esperado. Ejemplo: `assert casi_iguales(I, 70000)`.
 
 **D2. ¿Qué es AppTest?**
-Una herramienta incluida en Streamlit que ejecuta la app **sin navegador** y permite escribir en los campos y hacer clic desde Python: `at = AppTest.from_file("../app.py").run()`, luego `at.text_input[0].input("Ana")` y `at.button[0].click().run()`. Con ella se prueban las 6 páginas, el registro, el conflicto, confirmar, cancelar y la persistencia (`prueba_interfaz.py`).
+Una herramienta incluida en Streamlit que ejecuta la app **sin navegador** y permite escribir en los campos y hacer clic desde Python: `at = AppTest.from_file("../app.py").run()`, luego `at.text_input[0].input("Ana")` y `at.button[0].click().run()`. Con ella se prueban las 7 páginas, el registro, el conflicto, confirmar, cancelar y la persistencia (`prueba_interfaz.py`).
 
 **D3. ¿Cómo prueban que los datos persisten al cerrar la app?**
 Se registra una reserva con AppTest y luego se abre una sesión **nueva** (como cerrar y abrir la app). La reserva sigue ahí y la matriz M de la app es igual a la reconstruida desde la tabla (`prueba_persistencia_al_reabrir`).
@@ -342,7 +351,7 @@ Una línea por observación: **qué teníamos** en las Etapas 1 y 2, **qué dete
 ## 8. Lista de verificación antes de presentar
 
 - [ ] Las cuatro integrantes ejecutaron el guion en su computador (tabla 4.3 completa).
-- [ ] `python -m pruebas.todas` pasa (37 pruebas) en el computador de la presentación.
+- [ ] `python -m pruebas.todas` pasa (39 pruebas) en el computador de la presentación.
 - [ ] La base parte desde cero: `datos/asiscamp.db` borrado y `python datos_simulados.py` ejecutado.
 - [ ] Cada responsable repasó las preguntas de su bloque **y** de los otros tres.
 - [ ] Están a mano: README (sección 4), este documento, el guion y las capturas (por si falla la demo en vivo).

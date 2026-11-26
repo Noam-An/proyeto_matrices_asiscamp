@@ -3,6 +3,7 @@
 # Filas: unidades. Columnas: noches. El color sale de M y P:
 #   verde = disponible, rojo = confirmada (m_ij = 1), amarillo = pendiente (p_ij = 1).
 # En cada celda ocupada se escribe el número de la reserva.
+# Las matrices con 0 y 1 (M, P, R y M − R) están en la página Modelo matemático.
 # pandas (DataFrame y Styler) solo se usa para MOSTRAR la matriz con colores (O-27).
 
 import pandas as pd
@@ -100,9 +101,10 @@ def colorear(tabla_a_pintar):
 
 
 with st.container(border=True):
-    st.subheader("Matriz de ocupación")
-    st.caption("Cada celda ocupada muestra el N° de la reserva (ver página Reservas). "
-               "Si no se ven todas las noches, deslice la tabla hacia el lado.")
+    st.subheader("Calendario de disponibilidad (M y P)")
+    st.caption("Combina dos matrices del modelo: rojo = M (confirmadas), amarillo = P (pendientes). "
+               "Las matrices con 0 y 1 están en la página Modelo matemático.")
+    st.caption("Cada celda ocupada muestra el N° de la reserva. Si no se ven todas las noches, deslice la tabla hacia el lado.")
     # st.table dibuja una tabla fija (HTML) que respeta los colores de Styler.
     # Styler.apply: se pasa el nombre de la función (colorear), sin paréntesis; pandas la llama
     # con la tabla y usa la tabla de CSS que devuelve para pintar cada celda.
@@ -120,3 +122,4 @@ with st.container(border=True):
     st.caption("o(j) y u(i) cuentan solo reservas confirmadas. o(j) se calcula siempre con las "
                + str(s) + " unidades, aunque el filtro muestre solo sitios o solo quinchos. "
                "Las pendientes bloquean la unidad igual que las confirmadas. El día de salida no se cuenta como noche ocupada.")
+

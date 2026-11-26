@@ -538,7 +538,8 @@ proyeto_matrices_asiscamp/
 │   ├── pagina_registrar.py # Formulario de nueva reserva
 │   ├── pagina_disponibilidad.py  # Calendario matricial
 │   ├── pagina_clientes.py
-│   └── pagina_reportes.py  # Indicadores y gráficos
+│   ├── pagina_reportes.py  # Indicadores y gráficos
+│   └── pagina_modelo.py    # Matrices M, P, R y M − R con 0 y 1, y sus condiciones
 ├── .streamlit/
 │   └── config.toml         # Tema de colores tomado de los mockups (sin CSS)
 │
@@ -551,7 +552,7 @@ proyeto_matrices_asiscamp/
     ├── fase1_planificacion.md
     ├── guion_demo.md       # Demostración en vivo con valores exactos (Fase 6)
     ├── fase7_defensa.md    # Arquitectura, reparto de la defensa, preguntas y resumen O-01 a O-27
-    ├── capturas/           # Capturas de las 6 páginas (Fase 7)
+    ├── capturas/           # Capturas de las páginas (Fase 7)
     ├── mockups/            # Imágenes de Figma + DISENO.md (referencia visual, O-26)
     └── referencia/         # Etapa 1 (PDF) y Etapa 2 (DOCX)
 ```
@@ -625,9 +626,10 @@ Flujo: **tabla `reservas` → matrices M, P, R → indicadores**.
 | Panel principal | Unidades (sitios y quinchos) totales, ocupadas, retenidas por pendientes y disponibles en la noche elegida; reservas confirmadas y pendientes; % de ocupación de la temporada; ingreso estimado (solo confirmadas); gráficos de ocupación | s, Σᵢ m_ij, Σᵢ p_ij, o(j), u(i), I |
 | Reservas | Tabla del registro con filtro por estado; botones Confirmar y Cancelar | Transiciones de estado |
 | Registrar reserva | Formulario (nombre, teléfono, unidad, fecha de llegada, noches, personas, estado), validación y registro | N_solicitadas, N_ocupadas, a + k − 1 ≤ n |
-| Disponibilidad | Matriz unidades × noches: verde disponible, rojo confirmada, amarillo pendiente, con leyenda | M y P |
+| Disponibilidad | Calendario de disponibilidad (M y P): unidades × noches, verde disponible, rojo confirmada, amarillo pendiente, con el N° de reserva y leyenda | M y P (combinadas) |
 | Clientes | Nombre, teléfono, historial de reservas y clasificación nuevo/recurrente | c, R |
 | Reportes | Barras de o(j) y u(i); barras apiladas p(j) y 1 − p(j) («Sin datos» si no hay ocupación); ingreso I | o(j), u(i), p(j), M − R, I |
+| Modelo matemático | Una pestaña por matriz (M, P, R y M − R) con sus 0 y 1, su definición y la cantidad de celdas con 1; comprobación de r_ij ≤ m_ij y m_ij + p_ij ≤ 1 | M, P, R, M − R y sus condiciones |
 
 La distribución y los colores siguen los mockups de Figma (`docs/mockups/`), usados solo como referencia visual (O-26).
 
@@ -694,9 +696,9 @@ Lista de pruebas del plan de desarrollo y la prueba automática que la cubre. Ar
 | Persistencia: cerrar y abrir conserva las reservas; matrices = tabla | `R` `prueba_reconstruccion_coincide_con_la_tabla` · `prueba_transiciones_igual_a_reconstruir` · `I` `prueba_persistencia_al_reabrir` |
 | Propiedades r_ij ≤ m_ij y m_ij + p_ij ≤ 1 (O-08) | `M` `prueba_transicion_pendiente_a_confirmada` · `R` `prueba_reconstruccion_coincide_con_la_tabla` · `prueba_datos_simulados` |
 
-Pruebas adicionales (no estaban en la lista): numeración desde 1 → desde 0, teléfono con y sin `+56`, nombre con apóstrofo (consultas con `?`), matriz de números de reserva del calendario, que las 6 páginas carguen sin errores y el formato chileno (`$2.610.000`, `44,2 %`).
+Pruebas adicionales (no estaban en la lista): numeración desde 1 → desde 0, teléfono con y sin `+56`, nombre con apóstrofo (consultas con `?`), matriz de números de reserva del calendario, que las 7 páginas carguen sin errores, la página Modelo matemático (sumas y condiciones), `cumple_condiciones` y el formato chileno (`$2.610.000`, `44,2 %`).
 
-**Total: 13 pruebas del modelo, 17 de reservas y 7 de la interfaz.** Las de reservas e interfaz usan bases de datos de prueba aparte (`datos/prueba_*.db`), que se borran al terminar; la base real no se modifica.
+**Total: 39 pruebas: 14 del modelo, 17 de reservas y 8 de la interfaz.** Las de reservas e interfaz usan bases de datos de prueba aparte (`datos/prueba_*.db`), que se borran al terminar; la base real no se modifica.
 
 ## 11. Ejemplos de uso
 

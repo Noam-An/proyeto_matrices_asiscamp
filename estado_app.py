@@ -22,6 +22,9 @@ CELDA_DISPONIBLE = "background-color: #C4E7D1; color: #1B2620"
 CELDA_CONFIRMADA = "background-color: #CF4740; color: #FFFFFF; font-weight: 600"
 CELDA_PENDIENTE = "background-color: #EFBC3F; color: #1B2620; font-weight: 600"
 
+# Celdas con 1 en la página «Modelo matemático»: un solo color (el verde de las barras).
+CELDA_UNO = "background-color: #3A7455; color: #FFFFFF; font-weight: 600"
+
 # Colores de la clasificación de clientes (página Clientes).
 ESTILO_CLASIFICACION = {
     "Recurrente": "color: #A9741F; background-color: #F5EAD5; font-weight: 600",   # accent/ochre
@@ -130,6 +133,16 @@ def estilo_estado(estado):
     if estado in COLOR_ETIQUETA:
         texto, fondo = COLOR_ETIQUETA[estado]
         return "color: " + texto + "; background-color: " + fondo + "; font-weight: 600"
+    return ""
+
+
+def estilo_celda_binaria(valor):
+    """CSS de una celda de una matriz de 0 y 1: verde si vale 1, sin color si vale 0.
+
+    Se usa con tabla.style.map(estilo_celda_binaria): pandas la llama con el valor de cada celda.
+    """
+    if valor == 1:
+        return CELDA_UNO
     return ""
 
 

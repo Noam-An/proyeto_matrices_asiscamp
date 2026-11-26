@@ -42,6 +42,10 @@ streamlit run app.py
 | Panel · Ocupación | 44,2 % | **44,8 %** (139/310) |
 | Disponibilidad | S-05 noches 22 y 23 en verde | **rojo, con el número 37** |
 | Clientes · Camila Rojas | 2 reservas | **3 reservas**; la N° 37 como **Recurrente** |
+| Modelo matemático · pestaña M | (S-05, noche 22) y (S-05, noche 23) = **0** · celdas con 1: 137 | **1** y **1** · celdas con 1: **139** |
+| Modelo matemático · pestaña R | (S-05, noches 22 y 23) = **0** · celdas con 1: 43 | **1** y **1** · celdas con 1: **45** |
+
+**Ir a *Modelo matemático* → pestaña M:** las celdas (S-05, noche 22) y (S-05, noche 23) pasaron de 0 a 1. En la pestaña R también, porque Camila es recurrente. Las dos condiciones siguen en ✅.
 
 **Explicar:**
 - El teléfono se guardó como `+56912345601`, igual que sus otras reservas: por eso c = 1 (ya tenía otra confirmada).
@@ -69,6 +73,10 @@ streamlit run app.py
 | Panel · Ocupación | 44,8 % | **45,8 %** (142/310) |
 | Panel · Reservas pendientes | 3 | **2** |
 | Disponibilidad · S-01 noches 22–24 | amarillo | **rojo** |
+| Modelo matemático · pestaña P | S-01, noches 22 a 24 = **1** · celdas con 1: 9 | **0** · celdas con 1: **6** |
+| Modelo matemático · pestaña M | S-01, noches 22 a 24 = **0** · celdas con 1: 139 | **1** · celdas con 1: **142** |
+
+**Ir a *Modelo matemático*:** en P, las celdas de S-01, noches 22 a 24, pasan de 1 a 0; en M, de 0 a 1. En R no cambian (c = 0, cliente nuevo), así que en M − R sí aparecen como 1.
 
 **Explicar:** transición pendiente → confirmada de la Etapa 2: p_ij = 0, m_ij = 1 y r_ij = c. Antes de confirmar, el sistema revisó que siguiera pendiente y que sus noches no chocaran con otra reserva. c = 0 porque Benjamín no tenía otra reserva confirmada.
 

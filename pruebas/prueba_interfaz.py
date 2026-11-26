@@ -41,7 +41,8 @@ import reservas
 # se ejecutan desde la carpeta del proyecto:  python -m pruebas.todas)
 RUTA_APP = "../app.py"
 PAGINAS = ["paginas/pagina_panel.py", "paginas/pagina_reservas.py", "paginas/pagina_registrar.py",
-           "paginas/pagina_disponibilidad.py", "paginas/pagina_clientes.py", "paginas/pagina_reportes.py"]
+           "paginas/pagina_disponibilidad.py", "paginas/pagina_clientes.py", "paginas/pagina_reportes.py",
+           "paginas/pagina_modelo.py"]
 
 
 def base_con_datos_simulados():
@@ -105,7 +106,7 @@ def prueba_todas_las_paginas_cargan():
         at.switch_page(pagina).run()
         assert len(at.exception) == 0, pagina + ": " + str(textos(at.exception))
         assert len(at.title) == 1
-    print("OK  las 6 páginas cargan sin errores")
+    print("OK  las 7 páginas cargan sin errores")
 
 
 def prueba_panel_muestra_indicadores_del_modelo():
@@ -133,6 +134,28 @@ def prueba_reportes_sin_datos():
     assert "Sin datos" in avisos and "noche 19" in avisos and "noche 20" in avisos
     assert metrica(at, "Noches sin ocupación") == "2"
     print("OK  reportes: noches 19 y 20 aparecen como «Sin datos»")
+
+
+def prueba_pagina_modelo():
+    base_con_datos_simulados()
+    at = abrir_app()
+    at.switch_page("paginas/pagina_modelo.py").run()
+
+    nombres_pestanas = []
+    for pestana in at.tabs:
+        nombres_pestanas.append(pestana.label)
+    assert nombres_pestanas == ["M", "P", "R", "M − R"]
+    assert len(at.dataframe) == 4                            # una matriz por pestaña
+
+    textos_markdown = " ".join(textos(at.markdown))
+    assert "Celdas con 1: 137 de 310" in textos_markdown     # M
+    assert "Celdas con 1: 9 de 310" in textos_markdown       # P
+    assert "Celdas con 1: 43 de 310" in textos_markdown      # R
+    assert "Celdas con 1: 94 de 310" in textos_markdown      # M − R = 137 − 43
+    # El ✅ es el ícono del mensaje (icon="✅"); .value devuelve solo el texto.
+    assert textos(at.success) == ["r_ij ≤ m_ij en todas las celdas", "m_ij + p_ij ≤ 1 en todas las celdas"]
+    assert len(at.error) == 0
+    print("OK  página Modelo matemático: M, P, R y M − R con sus sumas y las dos condiciones")
 
 
 # ---------------------------------------------------------------------------
@@ -219,6 +242,7 @@ prueba_formatos()
 prueba_todas_las_paginas_cargan()
 prueba_panel_muestra_indicadores_del_modelo()
 prueba_reportes_sin_datos()
+prueba_pagina_modelo()
 prueba_registrar_y_conflicto_desde_la_interfaz()
 prueba_confirmar_y_cancelar_desde_la_interfaz()
 prueba_persistencia_al_reabrir()

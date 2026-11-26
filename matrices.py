@@ -115,6 +115,24 @@ def noches_en_conflicto(M, P, sitio, a, k):
     return sorted(conflicto)
 
 
+def cumple_condiciones(M, P, R):
+    """Revisa las dos condiciones que siempre deben cumplir las matrices del modelo.
+
+      r_ij ≤ m_ij        (Etapa 2): R solo marca celdas que están confirmadas en M.
+      m_ij + p_ij ≤ 1    (O-08): ninguna noche está confirmada y pendiente a la vez.
+
+    Recibe: las matrices M, P y R (s × n).
+    Devuelve: dos valores booleanos (True o False): primero si se cumple r_ij ≤ m_ij
+              en todas las celdas, y después si se cumple m_ij + p_ij ≤ 1 en todas las celdas.
+    """
+    # R <= M compara celda por celda y da una matriz del mismo tamaño con True o False.
+    # .all() devuelve True solo si TODAS sus celdas son True (si una sola es False, da False).
+    # bool(...) lo deja como un True/False normal de Python.
+    r_menor_o_igual_m = bool((R <= M).all())
+    m_mas_p_hasta_1 = bool((M + P <= 1).all())
+    return r_menor_o_igual_m, m_mas_p_hasta_1
+
+
 def esta_disponible(M, P, sitio, a, k):
     """Devuelve True si N_solicitadas ∩ N_ocupadas = ∅ (no hay conflicto), y False si no."""
     return len(noches_en_conflicto(M, P, sitio, a, k)) == 0

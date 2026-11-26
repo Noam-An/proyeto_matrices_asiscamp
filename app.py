@@ -19,6 +19,7 @@ paginas = [
     st.Page("paginas/pagina_disponibilidad.py", title="Disponibilidad", icon=":material/grid_view:"),
     st.Page("paginas/pagina_clientes.py", title="Clientes", icon=":material/group:"),
     st.Page("paginas/pagina_reportes.py", title="Reportes", icon=":material/bar_chart:"),
+    st.Page("paginas/pagina_modelo.py", title="Modelo matemático", icon=":material/functions:"),
 ]
 
 pagina_actual = st.navigation(paginas)

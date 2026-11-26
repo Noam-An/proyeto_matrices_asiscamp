@@ -117,6 +117,28 @@ def prueba_transicion_pendiente_a_confirmada():
     print("OK  transición pendiente -> confirmada mantiene r ≤ m y m + p ≤ 1")
 
 
+def prueba_cumple_condiciones():
+    # Matrices correctas: R solo donde M tiene 1, y P en noches distintas de M.
+    M = np.array([[1, 0, 1],
+                  [0, 1, 1]])
+    P = np.array([[0, 1, 0],
+                  [0, 0, 0]])
+    R = np.array([[1, 0, 0],
+                  [0, 0, 1]])
+    assert matrices.cumple_condiciones(M, P, R) == (True, True)
+
+    # r_ij = 1 donde m_ij = 0 (sitio 1, noche 2): no cumple r ≤ m.
+    R_mala = np.array([[1, 1, 0],
+                       [0, 0, 1]])
+    assert matrices.cumple_condiciones(M, P, R_mala) == (False, True)
+
+    # Noche confirmada y pendiente a la vez (sitio 1, noche 1): no cumple m + p ≤ 1.
+    P_mala = np.array([[1, 0, 0],
+                       [0, 0, 0]])
+    assert matrices.cumple_condiciones(M, P_mala, R) == (True, False)
+    print("OK  cumple_condiciones detecta r > m y m + p > 1")
+
+
 # ---------------------------------------------------------------------------
 # Pasos 3 a 6: indicadores con el caso de validación (Etapa 2, pregunta 3)
 # ---------------------------------------------------------------------------
@@ -194,6 +216,7 @@ prueba_construir_M_del_caso_de_validacion()
 prueba_disponibilidad_ejemplo_etapa_2()
 prueba_pendiente_bloquea()
 prueba_transicion_pendiente_a_confirmada()
+prueba_cumple_condiciones()
 prueba_ocupacion_diaria()
 prueba_ocupacion_por_sitio()
 prueba_ingreso_estimado()
