@@ -68,7 +68,7 @@ Ninguna observación cambia las fórmulas del modelo. El código las trata así:
 | O-04, O-18 y la regla de clasificación de O-01 | Se aplica la decisión del equipo. La documentación formal queda pendiente para la Etapa 3 |
 | O-02, O-03, O-05, O-08, O-11 y O-19 | Solo una solución provisoria mínima (ver tabla siguiente). La observación sigue abierta |
 | Resto de O-01 a O-19 (incluidos los casos de cancelación de O-01) | No se implementa ninguna corrección sin aprobación del equipo |
-| O-20 en adelante | Registradas; se espera la aprobación del equipo |
+| O-20 en adelante | Registradas. Solo se aplican las que tienen decisión del equipo (O-21, O-22, O-26 y O-27); el resto espera aprobación |
 
 Notas de implementación provisoria (no resuelven la observación):
 
@@ -111,6 +111,7 @@ Notas de implementación provisoria (no resuelven la observación):
 | O-24 | Criterio para los valores de t y f | Documento | Baja | Pendiente de revisión |
 | O-25 | Nombre del proyecto distinto entre la Etapa 1 y la Etapa 2 | Forma | Baja | Pendiente de revisión |
 | O-26 | Los mockups de Figma contradicen el modelo matemático | Diseño / modelo | Alta | Pendiente de revisión (decisión: mockups solo como referencia visual) |
+| O-27 | Uso de pandas en la interfaz | Tecnología | Baja | Pendiente de revisión (decisión: solo en las páginas de Streamlit) |
 
 ---
 
@@ -462,6 +463,24 @@ En resumen, el error afecta **todos** los gráficos e indicadores de ocupación 
 
 **Estado:** Pendiente de revisión (decisión tomada; las imágenes de Figma aún muestran la versión anterior).
 
+### O-27. Uso de pandas en la interfaz
+
+**Origen:** revisión de los mockups (calendario con colores y tablas). Detectada antes de la Fase 5.
+
+**Problema:** las Etapas 1 y 2 nombran como tecnologías a Python, NumPy, Streamlit, Figma y GitHub, pero no a pandas. Para reproducir el calendario del mockup (celdas de colores con el número de reserva) sin CSS personalizado se necesita el `Styler` de pandas.
+
+**Decisión del equipo:**
+
+- pandas se usa **solo en las páginas de Streamlit** (`app.py` y `pages/`) para **mostrar** tablas, gráficos y el calendario con colores (`Styler`).
+- El modelo matemático y la lógica (`matrices.py`, `indicadores.py`, `reservas.py`, `clientes.py`, `base_datos.py`) **no lo usan**: los indicadores se calculan solo con NumPy, y pandas solo recibe resultados ya calculados para mostrarlos.
+- No requiere una instalación aparte: viene incluido con Streamlit. Se fija su versión en `requirements.txt` porque el código lo importa directamente.
+
+Texto propuesto para la Etapa 3:
+
+> Para la presentación de tablas y del calendario se usa pandas, incluido con Streamlit. Los cálculos del modelo se realizan exclusivamente con NumPy.
+
+**Estado:** Pendiente de revisión (decisión tomada; falta incorporarla al documento en la Etapa 3).
+
 ---
 
 ## 5. Tecnologías utilizadas
@@ -475,7 +494,7 @@ En resumen, el error afecta **todos** los gráficos e indicadores de ocupación 
 | GitHub | Control de versiones |
 | SQLite (módulo `sqlite3` de Python) | Persistencia del registro de reservas (ver O-18) |
 
-Solo se instalan **NumPy** y **Streamlit**. `sqlite3`, `datetime` y `os` vienen incluidos con Python. Streamlit instala por su cuenta otras librerías (por ejemplo, pandas), pero el código del proyecto no las usa directamente. Las pruebas se escriben con `assert`, sin pytest.
+Solo se instalan **NumPy** y **Streamlit**. `sqlite3`, `datetime` y `os` vienen incluidos con Python. Streamlit instala por su cuenta otras librerías; de ellas, el proyecto usa **pandas** solo en las páginas de la interfaz, para mostrar tablas y el calendario con colores (O-27). Los cálculos del modelo usan solo NumPy. Las pruebas se escriben con `assert`, sin pytest.
 
 ## 6. Estructura de carpetas
 
@@ -604,7 +623,7 @@ venv\Scripts\activate          # Windows  (en macOS/Linux: source venv/bin/activ
 pip install -r requirements.txt
 ```
 
-Versiones fijadas en `requirements.txt`: NumPy 2.5.5 y Streamlit 1.67.0.
+Versiones fijadas en `requirements.txt`: NumPy 2.5.5, Streamlit 1.67.0 y pandas 3.1.1 (la que trae Streamlit; ver O-27).
 
 ### Trabajo en equipo con Git (por turnos en `main`)
 
@@ -675,4 +694,4 @@ Este caso se convierte en una prueba automática con `assert` (Fase 3).
 - La app está pensada para un solo administrador y una sola pestaña abierta (ver O-22).
 - Mejoras futuras que aparecen en los mockups pero quedan fuera del alcance (O-26): inicio de sesión y perfil, notificaciones, actividad reciente y movimientos del día, exportar CSV o reportes, ticket promedio e indicadores separados por tipo de unidad.
 - La fecha de inicio de la temporada no debe cambiarse con reservas cargadas (ver O-19).
-- Las observaciones de la sección 4 (O-01 a O-25) quedan pendientes para la retrospectiva de la Etapa 3.
+- Las observaciones de la sección 4 (O-01 a O-27) quedan pendientes para la retrospectiva de la Etapa 3.

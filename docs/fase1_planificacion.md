@@ -245,7 +245,8 @@ Cada sumatoria se programará primero con un ciclo `for` y luego con NumPy (por 
 |---|---|---|
 | Python 3.11 o superior (equipo actual: 3.13) | Sí | Lenguaje |
 | NumPy | `pip` | Matrices y vectores |
-| Streamlit | `pip` | Interfaz web (instala pandas por su cuenta; no lo usamos directamente) |
+| Streamlit | `pip` | Interfaz web (instala pandas por su cuenta) |
+| pandas | Viene con Streamlit | Solo en la interfaz: tablas y calendario con colores (`Styler`). Decisión posterior, ver O-27 |
 | sqlite3, datetime, os | No (vienen con Python) | Base de datos, fechas, carpeta `datos/` |
 | Git + GitHub | Programa aparte | Control de versiones |
 | Figma | Web | Mockups antes de la Fase 5 |

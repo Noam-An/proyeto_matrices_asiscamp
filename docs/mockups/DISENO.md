@@ -91,7 +91,7 @@ En Streamlit se usa la tipografía y el espaciado propios del tema; **no se escr
 | Selector Pendiente / Confirmada y filtro Todas / Sitios / Quinchos | `st.radio(horizontal=True)` |
 | Avisos | `st.success` / `st.error` / `st.info` / `st.warning` |
 | Tabla de reservas y clientes | `st.dataframe` |
-| Matriz de disponibilidad | Se decide en la Fase 5. Opción más simple: tabla con 🟩 / 🟥 / 🟨 en cada celda + leyenda |
+| Matriz de disponibilidad | DataFrame de pandas armado desde M y P (ya calculadas con NumPy) + `Styler.map` para colorear cada celda con los colores de estado; número de reserva en la celda; leyenda (O-27) |
 | Gráficos | `st.bar_chart` (o(j), u(i) y barras apiladas p(j) / 1 − p(j)) |
 
 ## Reglas de negocio (Etapa 2 y decisiones del equipo)
