@@ -11,6 +11,8 @@ Integrantes:
 - Rocío Daniela Araya Bordones – Ingeniería Informática
 - María José Maldonado Vélez – Analista Programador
 
+**Documentos complementarios:** [planificación (Fase 1)](docs/fase1_planificacion.md) · [guion de demostración](docs/guion_demo.md) · [defensa y resumen para la Etapa 3 (Fase 7)](docs/fase7_defensa.md) · [especificación de diseño](docs/mockups/DISENO.md)
+
 ---
 
 ## Índice
@@ -547,6 +549,9 @@ proyeto_matrices_asiscamp/
 │   └── prueba_reservas.py  # Validaciones, estados, clasificación y persistencia
 └── docs/
     ├── fase1_planificacion.md
+    ├── guion_demo.md       # Demostración en vivo con valores exactos (Fase 6)
+    ├── fase7_defensa.md    # Arquitectura, reparto de la defensa, preguntas y resumen O-01 a O-27
+    ├── capturas/           # Capturas de las 6 páginas (Fase 7)
     ├── mockups/            # Imágenes de Figma + DISENO.md (referencia visual, O-26)
     └── referencia/         # Etapa 1 (PDF) y Etapa 2 (DOCX)
 ```
@@ -720,7 +725,17 @@ Este caso se convierte en una prueba automática con `assert` (Fase 3).
 
 **Demostración en vivo:** ver [docs/guion_demo.md](docs/guion_demo.md): seis pasos (registrar, conflicto, confirmar, cancelar, reportes y persistencia) con los valores exactos que deben aparecer en pantalla.
 
-*Las capturas de pantalla se agregan en la Fase 7.*
+**Capturas de pantalla** (datos simulados, estado inicial):
+
+| Panel principal | Disponibilidad |
+|---|---|
+| ![Panel principal](docs/capturas/1_panel.png) | ![Disponibilidad](docs/capturas/4_disponibilidad.png) |
+
+| Registrar reserva | Reportes |
+|---|---|
+| ![Registrar reserva](docs/capturas/3_registrar.png) | ![Reportes](docs/capturas/6_reportes.png) |
+
+Más capturas (Reservas y Clientes) en [docs/capturas/](docs/capturas/).
 
 ## 12. Limitaciones y mejoras pendientes
 
