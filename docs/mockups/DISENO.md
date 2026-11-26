@@ -23,18 +23,18 @@ Guía para la Fase 5 (interfaz en Streamlit).
 
 ## Pantallas y navegación
 
-Menú lateral (carpeta `pages/` de Streamlit):
+Menú lateral (`st.navigation` en `app.py`; páginas en `paginas/`):
 
 | Página | Archivo | Contenido (según el plan de desarrollo) |
 |---|---|---|
-| Panel principal | `app.py` | Selector de noche j; unidades totales (s), ocupadas (Σᵢ m_ij), **retenidas por pendientes** (Σᵢ p_ij) y disponibles (s − Σᵢ m_ij − Σᵢ p_ij); reservas confirmadas y pendientes; % de ocupación de la temporada; ingreso estimado I; gráficos de o(j) y u(i) |
-| Reservas | `pages/1_Reservas.py` | Tabla del registro con filtro por estado; botones **Confirmar** (solo pendientes) y **Cancelar** (pendientes y confirmadas) |
-| Registrar reserva | `pages/2_Registrar_reserva.py` | Formulario (se ingresa la cantidad de noches k) y mensaje de validación de disponibilidad. El resumen muestra la **fecha de salida calculada** = fecha de llegada + k días (solo informativa, no se guarda) |
-| Disponibilidad | `pages/3_Disponibilidad.py` | Calendario matricial con leyenda; filas agrupadas en Sitios y Quinchos, con filtro «Todas / Sitios / Quinchos» (ver nota) |
+| Panel principal | `paginas/pagina_panel.py` | Selector de noche j; unidades totales (s), ocupadas (Σᵢ m_ij), **retenidas por pendientes** (Σᵢ p_ij) y disponibles (s − Σᵢ m_ij − Σᵢ p_ij); reservas confirmadas y pendientes; % de ocupación de la temporada; ingreso estimado I; gráficos de o(j) y u(i) |
+| Reservas | `paginas/pagina_reservas.py` | Tabla del registro con filtro por estado; botones **Confirmar** (solo pendientes) y **Cancelar** (pendientes y confirmadas) |
+| Registrar reserva | `paginas/pagina_registrar.py` | Formulario (se ingresa la cantidad de noches k) y mensaje de validación de disponibilidad. El resumen muestra la **fecha de salida calculada** = fecha de llegada + k días (solo informativa, no se guarda) |
+| Disponibilidad | `paginas/pagina_disponibilidad.py` | Calendario matricial con leyenda; filas agrupadas en Sitios y Quinchos, con filtro «Todas / Sitios / Quinchos» (ver nota) |
 
 > **Nota sobre la agrupación (O-04):** agrupar o filtrar filas es solo una forma de **ver** la matriz y no contradice la O-04, que se refiere a no separar los **indicadores**. Por eso, la fila de ocupación por noche muestra siempre o(j) calculada con **todas** las unidades (s), aunque el filtro muestre solo sitios o solo quinchos. El tipo de cada unidad se lee de `configuracion.py`.
-| Clientes | `pages/4_Clientes.py` | Nombre, teléfono, historial de reservas y clasificación nuevo/recurrente |
-| Reportes | `pages/5_Reportes.py` | Barras de o(j); barras de u(i); **barras apiladas p(j) y 1 − p(j)** por noche («Sin datos» en noches sin ocupación); ingreso I |
+| Clientes | `paginas/pagina_clientes.py` | Nombre, teléfono, historial de reservas y clasificación nuevo/recurrente |
+| Reportes | `paginas/pagina_reportes.py` | Barras de o(j); barras de u(i); **barras apiladas p(j) y 1 − p(j)** por noche («Sin datos» en noches sin ocupación); ingreso I |
 
 Estructura común: título de página (`st.title`) con una línea de subtítulo (`st.caption`) y, en el menú lateral, el nombre del camping y las fechas de la temporada (leídas de `configuracion.py`).
 
@@ -83,7 +83,7 @@ En Streamlit se usa la tipografía y el espaciado propios del tema; **no se escr
 
 | Componente Figma | Implementación |
 |---|---|
-| Menú lateral | Carpeta `pages/` (menú automático) + `st.sidebar` |
+| Menú lateral | `st.navigation` con `st.Page` (nombre e ícono de cada página) + `st.sidebar` |
 | Colores generales | Tema en `.streamlit/config.toml` (`primaryColor`, `backgroundColor`, etc.), sin CSS |
 | Tarjeta KPI | `st.metric` dentro de `st.columns(4)` y `st.container(border=True)` |
 | Botón primario / secundario | `st.button(type="primary")` / `st.button()`; `st.form_submit_button` en formularios |
@@ -91,7 +91,7 @@ En Streamlit se usa la tipografía y el espaciado propios del tema; **no se escr
 | Selector Pendiente / Confirmada y filtro Todas / Sitios / Quinchos | `st.radio(horizontal=True)` |
 | Avisos | `st.success` / `st.error` / `st.info` / `st.warning` |
 | Tabla de reservas y clientes | `st.dataframe` |
-| Matriz de disponibilidad | DataFrame de pandas armado desde M y P (ya calculadas con NumPy) + `Styler.map` para colorear cada celda con los colores de estado; número de reserva en la celda; leyenda (O-27) |
+| Matriz de disponibilidad | DataFrame de pandas armado desde M y P (ya calculadas con NumPy) + `Styler.apply`, mostrado con `st.table` para colorear cada celda con los colores de estado; número de reserva en la celda; leyenda (O-27) |
 | Gráficos | `st.bar_chart` (o(j), u(i) y barras apiladas p(j) / 1 − p(j)) |
 
 ## Reglas de negocio (Etapa 2 y decisiones del equipo)

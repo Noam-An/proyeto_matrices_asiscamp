@@ -1,0 +1,115 @@
+# paginas/pagina_disponibilidad.py - Calendario matricial (mockup: Pantalla 3 · Disponibilidad).
+#
+# Filas: unidades. Columnas: noches. El color sale de M y P:
+#   verde = disponible, rojo = confirmada (m_ij = 1), amarillo = pendiente (p_ij = 1).
+# En cada celda ocupada se escribe el número de la reserva.
+# pandas (DataFrame y Styler) solo se usa para MOSTRAR la matriz con colores (O-27).
+
+import pandas as pd
+import streamlit as st
+
+import configuracion
+import estado_app
+import indicadores
+import reservas
+
+lista = st.session_state["reservas"]
+M = st.session_state["M"]
+P = st.session_state["P"]
+s = configuracion.CANTIDAD_SITIOS
+n = configuracion.CANTIDAD_NOCHES
+
+st.caption("GESTIÓN")
+st.title("Disponibilidad")
+st.caption("Matriz de ocupación por unidad y noche · " + reservas.formatear_fecha(reservas.noche_a_fecha(1))
+           + " al " + reservas.formatear_fecha(reservas.noche_a_fecha(n)))
+
+# ---------------------------------------------------------------------------
+# Filtro: solo cambia QUÉ FILAS se ven (no separa indicadores, ver O-04)
+# ---------------------------------------------------------------------------
+cantidad_sitios = configuracion.TIPOS_SITIOS.count("Sitio")
+cantidad_quinchos = configuracion.TIPOS_SITIOS.count("Quincho")
+textos_filtro = {"Todas": "Todas (" + str(s) + ")", "Sitio": "Sitios (" + str(cantidad_sitios) + ")",
+                 "Quincho": "Quinchos (" + str(cantidad_quinchos) + ")"}
+
+
+def texto_filtro(opcion):
+    return textos_filtro[opcion]
+
+
+izquierda, derecha = st.columns([1, 1])
+filtro = izquierda.radio("Mostrar", ["Todas", "Sitio", "Quincho"], format_func=texto_filtro,
+                         horizontal=True, label_visibility="collapsed")
+derecha.markdown("🟩 Disponible &nbsp;&nbsp; 🟥 Confirmada &nbsp;&nbsp; 🟨 Pendiente")
+
+filas_visibles = []          # índices de NumPy (desde 0) de las unidades que se muestran
+for i in range(s):
+    if filtro == "Todas" or configuracion.TIPOS_SITIOS[i] == filtro:
+        filas_visibles.append(i)
+
+# ---------------------------------------------------------------------------
+# Tabla: número de reserva en cada celda ocupada
+# ---------------------------------------------------------------------------
+numeros = reservas.matriz_numeros_reserva(lista, s, n)
+u = indicadores.ocupacion_por_sitio(M)
+
+encabezados = []
+for noche in range(1, n + 1):
+    fecha = reservas.noche_a_fecha(noche)
+    encabezados.append(estado_app.DIAS_SEMANA[fecha.weekday()] + " " + str(noche))
+
+valores = []
+nombres_filas = []
+for i in filas_visibles:
+    fila = []
+    for j in range(n):
+        if numeros[i, j] > 0:
+            fila.append(str(numeros[i, j]))                  # N° de la reserva
+        else:
+            fila.append("")
+    fila.append(f"{u[i] * 100:.0f}%")                        # columna u(i), sin decimales
+    valores.append(fila)
+    # "‑" es un guion que no se corta: así "S-01" no se parte en dos líneas.
+    nombres_filas.append(configuracion.NOMBRES_SITIOS[i].replace("-", "‑"))
+
+tabla = pd.DataFrame(valores, index=nombres_filas, columns=encabezados + ["u(i)"])
+
+
+def colorear(tabla_a_pintar):
+    """Devuelve una tabla del mismo tamaño con el CSS de cada celda, según M y P.
+
+    Styler.apply(..., axis=None) llama a esta función UNA vez con la tabla completa.
+    """
+    estilos = []
+    for i in filas_visibles:
+        fila = []
+        for j in range(n):
+            if M[i, j] == 1:
+                fila.append(estado_app.CELDA_CONFIRMADA)
+            elif P[i, j] == 1:
+                fila.append(estado_app.CELDA_PENDIENTE)
+            else:
+                fila.append(estado_app.CELDA_DISPONIBLE)
+        fila.append("font-weight: 600")                      # columna u(i), sin color de estado
+        estilos.append(fila)
+    return pd.DataFrame(estilos, index=tabla_a_pintar.index, columns=tabla_a_pintar.columns)
+
+
+with st.container(border=True):
+    st.subheader("Matriz de ocupación")
+    st.caption("Cada celda ocupada muestra el N° de la reserva (ver página Reservas). "
+               "Si no se ven todas las noches, deslice la tabla hacia el lado.")
+    # st.table dibuja una tabla fija (HTML) que respeta los colores de Styler.
+    st.table(tabla.style.apply(colorear, axis=None))
+
+    # Fila o(j): SIEMPRE con todas las unidades (s), aunque el filtro muestre solo una parte.
+    o = indicadores.ocupacion_diaria(M)
+    textos_o = []
+    for j in range(n):
+        textos_o.append(f"{o[j] * 100:.0f}%")
+    tabla_o = pd.DataFrame([textos_o + [f"{indicadores.ocupacion_temporada(M) * 100:.0f}%"]],
+                           index=["o(j)"], columns=encabezados + ["u(i)"])
+    st.table(tabla_o)
+    st.caption("o(j) y u(i) cuentan solo reservas confirmadas. o(j) se calcula siempre con las "
+               + str(s) + " unidades, aunque el filtro muestre solo sitios o solo quinchos. "
+               "Las pendientes bloquean la unidad igual que las confirmadas. El día de salida no se cuenta como noche ocupada.")

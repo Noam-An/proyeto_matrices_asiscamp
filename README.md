@@ -472,7 +472,7 @@ En resumen, el error afecta **todos** los gráficos e indicadores de ocupación 
 
 **Decisión del equipo:**
 
-- pandas se usa **solo en las páginas de Streamlit** (`app.py` y `pages/`) para **mostrar** tablas, gráficos y el calendario con colores (`Styler`).
+- pandas se usa **solo en las páginas de Streamlit** (`paginas/`) para **mostrar** tablas, gráficos y el calendario con colores (`Styler`).
 - El modelo matemático y la lógica (`matrices.py`, `indicadores.py`, `reservas.py`, `clientes.py`, `base_datos.py`) **no lo usan**: los indicadores se calculan solo con NumPy, y pandas solo recibe resultados ya calculados para mostrarlos.
 - No requiere una instalación aparte: viene incluido con Streamlit. Se fija su versión en `requirements.txt` porque el código lo importa directamente.
 
@@ -515,14 +515,15 @@ proyeto_matrices_asiscamp/
 ├── reservas.py             # Fecha → noche, validaciones, crear/confirmar/cancelar, reconstruir matrices
 ├── datos_simulados.py      # Carga reservas simuladas en una base vacía
 │
-├── app.py                  # Interfaz: Panel principal (punto de entrada de Streamlit)
-├── estado_app.py           # Interfaz: carga inicial de st.session_state
-├── pages/                  # Interfaz: una página por sección (menú lateral automático)
-│   ├── 1_Reservas.py       # Tabla del registro; botones Confirmar y Cancelar
-│   ├── 2_Registrar_reserva.py
-│   ├── 3_Disponibilidad.py # Calendario matricial
-│   ├── 4_Clientes.py
-│   └── 5_Reportes.py       # Indicadores y gráficos
+├── app.py                  # Interfaz: punto de entrada; arma el menú (st.navigation) y carga los datos
+├── estado_app.py           # Interfaz: st.session_state, formatos ($, %, fechas) y menú lateral
+├── paginas/                # Interfaz: una página por sección
+│   ├── pagina_panel.py     # Panel principal
+│   ├── pagina_reservas.py  # Tabla del registro; botones Confirmar y Cancelar
+│   ├── pagina_registrar.py # Formulario de nueva reserva
+│   ├── pagina_disponibilidad.py  # Calendario matricial
+│   ├── pagina_clientes.py
+│   └── pagina_reportes.py  # Indicadores y gráficos
 ├── .streamlit/
 │   └── config.toml         # Tema de colores tomado de los mockups (sin CSS)
 │
@@ -536,6 +537,8 @@ proyeto_matrices_asiscamp/
     ├── mockups/            # Imágenes de Figma + DISENO.md (referencia visual, O-26)
     └── referencia/         # Etapa 1 (PDF) y Etapa 2 (DOCX)
 ```
+
+> Cambio en la Fase 5: la carpeta `pages/` se reemplazó por `paginas/` con `st.navigation`. Así `app.py` define los nombres e íconos del menú y hace en un solo lugar lo que comparten todas las páginas (configuración, carga de datos y menú lateral). El prefijo `pagina_` evita confusiones con los módulos `reservas.py` y `clientes.py`.
 
 Regla de separación: los módulos de lógica (`matrices.py`, `indicadores.py`, `reservas.py`, `clientes.py`, `base_datos.py`) **nunca importan Streamlit**. Reciben y devuelven datos de Python y arreglos de NumPy, por lo que se pueden probar sin abrir la interfaz.
 

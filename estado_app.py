@@ -1,0 +1,157 @@
+# estado_app.py
+# Funciones de la INTERFAZ que comparten todas las páginas (este módulo sí usa Streamlit).
+#
+# st.session_state es un diccionario que sobrevive entre clics (Streamlit vuelve a ejecutar
+# el script completo en cada interacción). Ahí se guardan la lista de reservas y M, P, R.
+
+import streamlit as st
+
+import configuracion
+import reservas
+
+DIAS_SEMANA = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+
+# Colores de estado (DISENO.md): (texto, fondo) para etiquetas y color de celda del calendario.
+COLOR_ETIQUETA = {
+    "confirmada": ("#B9362F", "#FBE4E2"),
+    "pendiente": ("#9A6A00", "#FCF0CF"),
+    "cancelada": ("#8A948E", "#F0F0EE"),
+}
+CELDA_DISPONIBLE = "background-color: #C4E7D1; color: #1B2620"
+CELDA_CONFIRMADA = "background-color: #CF4740; color: #FFFFFF; font-weight: 600"
+CELDA_PENDIENTE = "background-color: #EFBC3F; color: #1B2620; font-weight: 600"
+
+COLOR_BARRAS = "#3A7455"        # brand/forest-600
+COLOR_RECURRENTES = "#A9741F"   # accent/ochre-600
+
+
+# ---------------------------------------------------------------------------
+# Datos en st.session_state
+# ---------------------------------------------------------------------------
+def recargar_datos():
+    """Lee la tabla y reconstruye M, P y R (reservas.cargar_matrices) y los guarda en la sesión.
+
+    Se llama al abrir la app y después de CADA cambio (crear, confirmar, cancelar),
+    para que las matrices de la pantalla siempre coincidan con la tabla.
+    """
+    lista, M, P, R = reservas.cargar_matrices()
+    st.session_state["reservas"] = lista
+    st.session_state["M"] = M
+    st.session_state["P"] = P
+    st.session_state["R"] = R
+
+
+def inicializar_estado():
+    """Solo la primera vez (cuando "M" todavía no está en la sesión) carga los datos."""
+    if "M" not in st.session_state:
+        recargar_datos()
+
+
+def guardar_mensaje(exito, mensajes):
+    """Guarda un mensaje para mostrarlo después de st.rerun() (que vuelve a dibujar la página)."""
+    st.session_state["mensaje"] = (exito, mensajes)
+
+
+def mostrar_mensaje():
+    """Muestra el mensaje guardado (verde si salió bien, rojo si no) y lo borra de la sesión."""
+    if "mensaje" in st.session_state:
+        exito, mensajes = st.session_state["mensaje"]
+        for texto in mensajes:
+            if exito:
+                st.success(texto)
+            else:
+                st.error(texto)
+        del st.session_state["mensaje"]
+
+
+# ---------------------------------------------------------------------------
+# Formatos para mostrar
+# ---------------------------------------------------------------------------
+def formato_pesos(valor):
+    """2610000 -> "$2.610.000" (formato chileno).
+
+    f"{numero:,}" separa los miles con comas; luego se cambian las comas por puntos.
+    """
+    texto = f"{round(valor):,}"
+    return "$" + texto.replace(",", ".")
+
+
+def formato_porcentaje(proporcion):
+    """0.442 -> "44,2 %". f"{x:.1f}" deja 1 decimal; luego el punto decimal pasa a coma."""
+    texto = f"{proporcion * 100:.1f}"
+    return texto.replace(".", ",") + " %"
+
+
+def texto_fecha(fecha):
+    """date(2027, 1, 8) -> "vie 08-01-2027"."""
+    return DIAS_SEMANA[fecha.weekday()] + " " + reservas.formatear_fecha(fecha)
+
+
+def etiqueta_noche(noche):
+    """Texto para elegir una noche: "Noche 8 · vie 08-01-2027"."""
+    return "Noche " + str(noche) + " · " + texto_fecha(reservas.noche_a_fecha(noche))
+
+
+def etiqueta_corta_noche(noche):
+    """Etiqueta del eje de los gráficos: "08" (con cero adelante, para que se ordenen bien)."""
+    return f"{noche:02d}"
+
+
+def etiqueta_unidad(sitio):
+    """Texto para elegir una unidad: "S-02 · Sitio · $15.000 por noche"."""
+    posicion = sitio - 1    # las listas de configuracion.py empiezan en la posición 0
+    return (configuracion.NOMBRES_SITIOS[posicion] + " · " + configuracion.TIPOS_SITIOS[posicion]
+            + " · " + formato_pesos(configuracion.TARIFAS[posicion]) + " por noche")
+
+
+def estilo_estado(estado):
+    """CSS de una celda de la columna «Estado» (lo usa Styler.map en las tablas)."""
+    if estado in COLOR_ETIQUETA:
+        texto, fondo = COLOR_ETIQUETA[estado]
+        return "color: " + texto + "; background-color: " + fondo + "; font-weight: 600"
+    return ""
+
+
+def texto_tipo_cliente(tipo_cliente):
+    """0 -> "Nuevo", 1 -> "Recurrente", None (pendiente) -> "—"."""
+    if tipo_cliente == 1:
+        return "Recurrente"
+    if tipo_cliente == 0:
+        return "Nuevo"
+    return "—"
+
+
+def fila_de_reserva(reserva):
+    """Convierte una reserva (diccionario de la tabla) en una fila legible para st.dataframe."""
+    llegada = reservas.noche_a_fecha(reserva["noche_llegada"])
+    salida = reservas.fecha_salida(llegada, reserva["noches"])
+    return {
+        "N°": reserva["id"],
+        "Cliente": reserva["nombre"],
+        "Teléfono": reserva["telefono"],
+        "Unidad": reservas.nombre_sitio(reserva["sitio"]),
+        "Llegada": texto_fecha(llegada),
+        "Salida": texto_fecha(salida),
+        "Noches": reserva["noches"],
+        "Personas": reserva["personas"],
+        "Estado": reserva["estado"],
+        "Tipo de cliente": texto_tipo_cliente(reserva["tipo_cliente"]),
+        "Registrada": reserva["fecha_creacion"],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Menú lateral
+# ---------------------------------------------------------------------------
+def mostrar_menu_lateral():
+    inicio = reservas.noche_a_fecha(1)
+    fin = reservas.noche_a_fecha(configuracion.CANTIDAD_NOCHES)
+    with st.sidebar:
+        st.markdown("### ⛺ ASISCAMP")
+        st.markdown("**" + configuracion.NOMBRE_CAMPING + "**")
+        st.caption("Temporada: " + reservas.formatear_fecha(inicio) + " al " + reservas.formatear_fecha(fin)
+                   + " · " + str(configuracion.CANTIDAD_NOCHES) + " noches")
+        # Útil si otra persona cambió algo en otra pestaña (O-22).
+        if st.button("Actualizar datos", icon=":material/refresh:"):
+            recargar_datos()
+            st.rerun()

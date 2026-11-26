@@ -1,0 +1,19 @@
+# Tema de colores tomado de los mockups de Figma (docs/mockups/DISENO.md).
+# Streamlit lo aplica a toda la app: así no se necesita CSS personalizado.
+
+[theme]
+base = "light"
+primaryColor = "#2B5C43"              # brand/forest-700: botones y elementos activos
+backgroundColor = "#F5F3EE"           # neutral/bg: fondo de la app
+secondaryBackgroundColor = "#FAF8F4"  # neutral/surface-muted: campos y encabezados
+textColor = "#1B2620"                 # text/primary
+borderColor = "#E3DED3"               # neutral/border
+
+[theme.sidebar]
+backgroundColor = "#163225"           # brand/forest-900: menú lateral
+secondaryBackgroundColor = "#1E4332"  # brand/forest-800
+textColor = "#FFFFFF"
+primaryColor = "#A7BFB1"              # text/on-dark-muted
+
+[client]
+toolbarMode = "minimal"               # oculta el menú de desarrollador

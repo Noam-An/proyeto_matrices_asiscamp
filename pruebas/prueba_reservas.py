@@ -275,6 +275,15 @@ def prueba_cancelada_no_borra_otra_reserva():
     print("OK  una cancelada no borra las celdas de otra reserva (en cualquier orden)")
 
 
+def prueba_matriz_numeros_reserva():
+    # Para el calendario: cada celda guarda el número de la reserva activa que la ocupa.
+    A = {"id": 7, "sitio": 4, "noche_llegada": 10, "noches": 3, "estado": "cancelada"}
+    B = {"id": 9, "sitio": 4, "noche_llegada": 10, "noches": 2, "estado": "pendiente"}
+    numeros = reservas.matriz_numeros_reserva([B, A], 10, 31)
+    assert list(numeros[3, 9:13]) == [9, 9, 0, 0]     # la cancelada (7) no aparece
+    print("OK  matriz de números de reserva para el calendario (sin canceladas)")
+
+
 def prueba_transiciones_igual_a_reconstruir():
     # Aplicar las transiciones paso a paso debe dar lo mismo que reconstruir desde la tabla.
     base_nueva()
@@ -348,6 +357,7 @@ prueba_pendiente_antigua_confirmada_despues()
 prueba_lista_de_clientes()
 prueba_reconstruccion_coincide_con_la_tabla()
 prueba_cancelada_no_borra_otra_reserva()
+prueba_matriz_numeros_reserva()
 prueba_transiciones_igual_a_reconstruir()
 prueba_datos_simulados()
 

@@ -101,6 +101,20 @@ def reconstruir_matrices(lista_reservas, s, n):
     return M, P, R
 
 
+def matriz_numeros_reserva(lista_reservas, s, n):
+    """Matriz s × n con el número (id) de la reserva activa que ocupa cada celda; 0 si está libre.
+
+    No es parte del modelo: solo sirve para escribir "#12" en cada celda del calendario.
+    Las canceladas no ocupan celdas, igual que en reconstruir_matrices.
+    """
+    numeros = matrices.crear_matriz_vacia(s, n)
+    for reserva in lista_reservas:
+        if reserva["estado"] != "cancelada":
+            matrices.marcar_noches(numeros, reserva["sitio"], reserva["noche_llegada"],
+                                   reserva["noches"], reserva["id"])
+    return numeros
+
+
 def cargar_matrices(ruta=configuracion.RUTA_BASE_DATOS):
     """Lee la tabla y reconstruye las matrices. Se usa al abrir la app y antes de validar (O-22).
 
@@ -159,7 +173,7 @@ def mensaje_conflicto(sitio, noches_conflicto):
     for j in noches_conflicto:
         partes.append("noche " + str(j) + " (" + formatear_fecha(noche_a_fecha(j)) + ")")
     return ("Conflicto: " + nombre_sitio(sitio) + " ya está reservada o retenida en: "
-            + ", ".join(partes) + ". No se registró la reserva.")
+            + ", ".join(partes) + ".")
 
 
 # ---------------------------------------------------------------------------

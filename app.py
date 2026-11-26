@@ -1,17 +1,26 @@
-# app.py - Aplicación mínima de la Fase 2.
-# Solo comprueba que Python, NumPy y Streamlit funcionan juntos.
-# NO es la interfaz final: esa se construye en la Fase 5 a partir de los mockups de Figma.
+# app.py - Punto de entrada de la aplicación:   streamlit run app.py
+#
+# Este archivo arma el menú lateral (st.navigation) y hace lo que comparten todas las páginas:
+# configurar la página, cargar los datos en st.session_state y mostrar el menú.
+# Cada página está en la carpeta paginas/.
 
-import numpy as np
 import streamlit as st
 
-st.title("Hola ASISCAMP")
-st.write("Si ves esta página, el entorno está listo.")
+import estado_app
 
-# Matriz M del caso de validación (Etapa 2, pregunta 3), solo para probar NumPy.
-M = np.array([[1, 0, 1],
-              [0, 1, 1]])
+st.set_page_config(page_title="ASISCAMP", page_icon="⛺", layout="wide")
 
-st.write("Matriz M de prueba:")
-st.write(M)
-st.write("NumPy versión", np.__version__, "- Streamlit versión", st.__version__)
+estado_app.inicializar_estado()
+
+paginas = [
+    st.Page("paginas/pagina_panel.py", title="Panel principal", icon=":material/dashboard:", default=True),
+    st.Page("paginas/pagina_reservas.py", title="Reservas", icon=":material/event_note:"),
+    st.Page("paginas/pagina_registrar.py", title="Registrar reserva", icon=":material/add_circle:"),
+    st.Page("paginas/pagina_disponibilidad.py", title="Disponibilidad", icon=":material/grid_view:"),
+    st.Page("paginas/pagina_clientes.py", title="Clientes", icon=":material/group:"),
+    st.Page("paginas/pagina_reportes.py", title="Reportes", icon=":material/bar_chart:"),
+]
+
+pagina_actual = st.navigation(paginas)
+estado_app.mostrar_menu_lateral()
+pagina_actual.run()
