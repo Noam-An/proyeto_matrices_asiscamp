@@ -642,17 +642,13 @@ git push                          # 4. Subirlos y avisar al equipo que el turno 
 Con el entorno virtual activado:
 
 ```bash
+python datos_simulados.py          # Crea datos/asiscamp.db con 17 reservas simuladas (solo si está vacía)
 streamlit run app.py               # Abre la aplicación en el navegador (http://localhost:8501)
 python -m pruebas.prueba_modelo    # Pruebas del modelo (caso I = 70.000, disponibilidad, indicadores)
+python -m pruebas.prueba_reservas  # Pruebas de reservas, estados, clientes y SQLite (usa una base aparte)
 ```
 
-Para detener la app: `Ctrl + C` en la terminal. Las pruebas imprimen `OK` por cada caso y terminan con «Todas las pruebas pasaron.»
-
-Comandos que se agregan en las fases siguientes:
-
-```bash
-python datos_simulados.py          # (Fase 4) Crea datos/asiscamp.db con reservas simuladas
-```
+Para detener la app: `Ctrl + C` en la terminal. Las pruebas imprimen `OK` por cada caso y terminan con «Todas las pruebas pasaron.» Para volver a los datos simulados desde cero: borrar `datos/asiscamp.db` y ejecutar de nuevo `python datos_simulados.py`.
 
 ## 11. Ejemplos de uso
 
