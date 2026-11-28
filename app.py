@@ -6,9 +6,14 @@
 
 import streamlit as st
 
+import datos_simulados
 import estado_app
 
 st.set_page_config(page_title="ASISCAMP", page_icon="⛺", layout="wide")
+
+# En la nube (Streamlit Community Cloud) la base se borra cada vez que la app se reinicia.
+# Si la tabla está vacía, se cargan las reservas simuladas; si ya tiene reservas, no hace nada.
+datos_simulados.cargar_datos_simulados()
 
 estado_app.inicializar_estado()
 
