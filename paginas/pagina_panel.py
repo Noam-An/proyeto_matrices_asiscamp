@@ -93,8 +93,12 @@ else:
     columna4.metric("Disponibles", disponibles, border=True, help="s − Σᵢ m_ij − Σᵢ p_ij")
 
 # ---------------------------------------------------------------------------
-# Indicadores de la temporada
+# Indicadores de la temporada (el mes completo): NO cambian con el selector de noche
 # ---------------------------------------------------------------------------
+st.divider()
+st.subheader("Totales del mes · " + configuracion.NOMBRE_TEMPORADA)
+st.caption("Estos valores consideran todas las noches del mes y no cambian con la noche elegida arriba.")
+
 confirmadas = 0
 pendientes = 0
 for reserva in lista:
@@ -112,8 +116,9 @@ columna1.metric("Reservas confirmadas", confirmadas, border=True)
 columna2.metric("Reservas pendientes", pendientes, border=True, help="No suman al ingreso estimado.")
 columna3.metric("Ocupación de la temporada", estado_app.formato_porcentaje(indicadores.ocupacion_temporada(M)),
                 border=True, help="Promedio de todos los valores de M (igual al promedio de o(j)). Solo confirmadas.")
-columna4.metric("Ingreso estimado", estado_app.formato_pesos(ingreso), border=True,
-                help="I = tᵀ · M · f. Solo reservas confirmadas, con el factor de temporada de cada noche.")
+columna4.metric("Ingreso estimado mensual", estado_app.formato_pesos(ingreso), border=True,
+                help="I = tᵀ · M · f: suma de las " + str(n) + " noches del mes. Solo reservas confirmadas, "
+                     "con el factor de temporada de cada noche.")
 
 # ---------------------------------------------------------------------------
 # Gráficos de ocupación (pandas solo recibe los resultados de NumPy para mostrarlos, O-27)

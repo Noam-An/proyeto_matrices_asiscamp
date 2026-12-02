@@ -27,7 +27,7 @@ Menú lateral (`st.navigation` en `app.py`; páginas en `paginas/`):
 
 | Página | Archivo | Contenido (según el plan de desarrollo) |
 |---|---|---|
-| Panel principal | `paginas/pagina_panel.py` | Selector de noche j (o «Mes completo»: noches-unidad s × n, Σᵢⱼ m_ij, Σᵢⱼ p_ij y disponibles); unidades totales (s), ocupadas (Σᵢ m_ij), **retenidas por pendientes** (Σᵢ p_ij) y disponibles (s − Σᵢ m_ij − Σᵢ p_ij); reservas confirmadas y pendientes; % de ocupación de la temporada; ingreso estimado I; gráficos de o(j) y u(i) |
+| Panel principal | `paginas/pagina_panel.py` | Selector de noche j (o «Mes completo»: noches-unidad s × n, Σᵢⱼ m_ij, Σᵢⱼ p_ij y disponibles); unidades totales (s), ocupadas (Σᵢ m_ij), **retenidas por pendientes** (Σᵢ p_ij) y disponibles (s − Σᵢ m_ij − Σᵢ p_ij); reservas confirmadas y pendientes; % de ocupación de la temporada; ingreso estimado mensual I (bajo una línea divisoria «Totales del mes», porque no dependen de la noche elegida); gráficos de o(j) y u(i) |
 | Reservas | `paginas/pagina_reservas.py` | Tabla del registro con filtro por estado; botones **Confirmar** (solo pendientes) y **Cancelar** (pendientes y confirmadas) |
 | Registrar reserva | `paginas/pagina_registrar.py` | Formulario (se ingresa la cantidad de noches k) y mensaje de validación de disponibilidad. El resumen muestra la **fecha de salida calculada** = fecha de llegada + k días (solo informativa, no se guarda) |
 | Disponibilidad | `paginas/pagina_disponibilidad.py` | «Calendario de disponibilidad (M y P)»: combina M (rojo) y P (amarillo) con el N° de reserva y leyenda; filas agrupadas en Sitios y Quinchos, con filtro «Todas / Sitios / Quinchos» (ver nota) |

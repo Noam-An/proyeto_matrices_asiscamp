@@ -116,7 +116,7 @@ def prueba_panel_muestra_indicadores_del_modelo():
     I = indicadores.ingreso_estimado(np.array(configuracion.TARIFAS), M, np.array(configuracion.FACTORES))
 
     # La pantalla muestra exactamente lo que calcula el modelo (solo confirmadas).
-    assert metrica(at, "Ingreso estimado") == estado_app.formato_pesos(I) == "$2.610.000"
+    assert metrica(at, "Ingreso estimado mensual") == estado_app.formato_pesos(I) == "$2.610.000"
     assert metrica(at, "Ocupación de la temporada") == "44,2 %"
     assert metrica(at, "Reservas confirmadas") == "30"
     assert metrica(at, "Reservas pendientes") == "3"
