@@ -7,7 +7,7 @@
 
 from datetime import date, timedelta
 
-NOMBRE_CAMPING = "Camping de Coquimbo (datos simulados)"
+NOMBRE_CAMPING = "Camping de Coquimbo"
 
 # --- Temporada: se elige UN MES (O-11) -------------------------------------------
 # Para cambiar de mes, edite solo estas dos líneas. La noche 1 es el día 1 del mes y
