@@ -168,6 +168,28 @@ def prueba_pagina_modelo():
     print("OK  página Modelo matemático: M, P, R y M − R con sus sumas y las dos condiciones")
 
 
+def prueba_boton_actualizar_datos():
+    # Otra pestaña (otra sesión) guarda una reserva directo en la tabla.
+    base_con_datos_simulados()
+    at = abrir_app()
+    assert len(at.session_state["reservas"]) == 36
+    exito, mensajes, id_reserva = reservas.crear_reserva("Otra Pestaña", "911111111", 5,
+                                                         date(2027, 1, 19), 1, 2, "confirmada")
+    assert exito
+    at.run()
+    assert len(at.session_state["reservas"]) == 36          # esta sesión todavía no lo sabe
+
+    boton_actualizar = None
+    for b in at.sidebar.button:
+        if b.label == "Actualizar datos":
+            boton_actualizar = b
+    boton_actualizar.click().run()
+    assert len(at.session_state["reservas"]) == 37          # ahora sí: volvió a leer la tabla
+    assert at.session_state["M"][4, 18] == 1                # S-05, noche 19
+    assert "Datos actualizados: 37 reservas" in at.toast[0].value
+    print("OK  botón «Actualizar datos»: lee los cambios de otra pestaña y avisa")
+
+
 # ---------------------------------------------------------------------------
 # Acciones: registrar, conflicto, confirmar, cancelar y persistencia
 # ---------------------------------------------------------------------------
@@ -265,6 +287,7 @@ prueba_panel_muestra_indicadores_del_modelo()
 prueba_reportes_sin_datos()
 prueba_pagina_modelo()
 prueba_registrar_y_conflicto_desde_la_interfaz()
+prueba_boton_actualizar_datos()
 prueba_confirmar_y_cancelar_desde_la_interfaz()
 prueba_persistencia_al_reabrir()
 

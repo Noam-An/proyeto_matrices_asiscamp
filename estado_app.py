@@ -192,3 +192,19 @@ def mostrar_menu_lateral():
         st.markdown("**" + configuracion.NOMBRE_CAMPING + "**")
         st.caption("Temporada " + configuracion.NOMBRE_TEMPORADA + ": " + reservas.formatear_fecha(inicio) + " al " + reservas.formatear_fecha(fin)
                    + " · " + str(configuracion.CANTIDAD_NOCHES) + " noches")
+
+        # «Actualizar datos»: vuelve a leer la tabla por si otra persona cambió algo
+        # en otra pestaña (O-22). Va al final, dentro de un desplegable cerrado y como
+        # botón pequeño (type="tertiary": sin borde ni fondo).
+        st.divider()
+        with st.expander("Opciones", icon=":material/settings:", expanded=False):
+            if st.button("Actualizar datos", icon=":material/refresh:", type="tertiary"):
+                recargar_datos()
+                st.session_state["datos_actualizados"] = True
+                st.rerun()
+
+    # El aviso se muestra en la ejecución SIGUIENTE al clic (st.rerun borra lo dibujado antes).
+    if st.session_state.get("datos_actualizados", False):
+        st.toast("Datos actualizados: " + str(len(st.session_state["reservas"])) + " reservas en la tabla.",
+                 icon=":material/check_circle:")
+        st.session_state["datos_actualizados"] = False
