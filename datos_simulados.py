@@ -80,10 +80,15 @@ def cargar_datos_simulados(ruta=None):
       - Lucas Araya (A): pendiente -> confirmada. Como su otra reserva (B) ya estaba
         confirmada, queda como recurrente (ejemplo de la O-01).
       - Martina Soto (su segunda reserva): confirmada -> cancelada.
-    Devuelve: la cantidad de reservas cargadas (0 si la base no estaba vacía).
+    Devuelve: la cantidad de reservas cargadas (0 si la base no estaba vacía
+              o si la temporada configurada no es enero de 2027).
     """
     base_datos.crear_tabla(ruta)
     if len(base_datos.listar_reservas(ruta)) > 0:
+        return 0
+    # Las fechas de abajo son de enero de 2027. Con otro mes en configuracion.py no se cargan
+    # (fallarían por estar fuera de la temporada) y la app parte con la base vacía.
+    if configuracion.FECHA_INICIO != date(2027, 1, 1):
         return 0
 
     ids_por_nombre = {}      # para encontrar después las reservas que cambian de estado

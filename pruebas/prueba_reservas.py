@@ -54,7 +54,19 @@ def prueba_configuracion():
     assert len(configuracion.FACTORES) == configuracion.CANTIDAD_NOCHES       # f tiene n valores
     assert configuracion.FACTORES[0] == 1.5      # 1 ene 2027 es viernes
     assert configuracion.FACTORES[2] == 1        # 3 ene 2027 es domingo
+    assert configuracion.CANTIDAD_NOCHES == 31   # temporada: enero de 2027
+    assert configuracion.NOMBRE_TEMPORADA == "enero de 2027"
     print("OK  configuración: t con s valores, f con n valores")
+
+
+def prueba_dias_del_mes():
+    # n se arma según el mes elegido: meses de 31, 30, 28 y 29 (bisiesto).
+    assert configuracion.dias_del_mes(2027, 1) == 31     # enero
+    assert configuracion.dias_del_mes(2027, 2) == 28     # febrero normal
+    assert configuracion.dias_del_mes(2028, 2) == 29     # febrero bisiesto
+    assert configuracion.dias_del_mes(2027, 4) == 30     # abril
+    assert configuracion.dias_del_mes(2027, 12) == 31    # diciembre (el siguiente es enero de 2028)
+    print("OK  días del mes: 31, 30, 28 y 29 (bisiesto) para armar n")
 
 
 def prueba_telefono():
@@ -349,6 +361,7 @@ def prueba_datos_simulados():
 
 prueba_fecha_a_noche()
 prueba_configuracion()
+prueba_dias_del_mes()
 prueba_telefono()
 prueba_validaciones()
 prueba_reserva_valida_y_conflicto()

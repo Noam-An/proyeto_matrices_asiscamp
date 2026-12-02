@@ -190,7 +190,7 @@ def mostrar_menu_lateral():
     with st.sidebar:
         st.markdown("### ⛺ ASISCAMP")
         st.markdown("**" + configuracion.NOMBRE_CAMPING + "**")
-        st.caption("Temporada: " + reservas.formatear_fecha(inicio) + " al " + reservas.formatear_fecha(fin)
+        st.caption("Temporada " + configuracion.NOMBRE_TEMPORADA + ": " + reservas.formatear_fecha(inicio) + " al " + reservas.formatear_fecha(fin)
                    + " · " + str(configuracion.CANTIDAD_NOCHES) + " noches")
         # Útil si otra persona cambió algo en otra pestaña (O-22).
         if st.button("Actualizar datos", icon=":material/refresh:"):

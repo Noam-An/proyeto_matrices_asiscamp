@@ -2,18 +2,47 @@
 # Parámetros del camping (Etapa 2: s, n, t y f). Son datos SIMULADOS aprobados por el equipo.
 # Se guardan aquí y NO en la base de datos (O-18).
 #
-# IMPORTANTE (O-19): no cambiar FECHA_INICIO cuando ya hay reservas cargadas,
+# IMPORTANTE (O-19): no cambiar el mes de la temporada cuando ya hay reservas cargadas,
 # porque la tabla guarda la noche de llegada como número (1, 2, 3...) contado desde esta fecha.
 
 from datetime import date, timedelta
 
 NOMBRE_CAMPING = "Camping de Coquimbo (datos simulados)"
 
-# Noche 1 = fecha de inicio de la temporada (regla provisoria de O-11).
-FECHA_INICIO = date(2027, 1, 1)
+# --- Temporada: se elige UN MES (O-11) -------------------------------------------
+# Para cambiar de mes, edite solo estas dos líneas. La noche 1 es el día 1 del mes y
+# n (cantidad de noches) se calcula sola según los días del mes: 31, 30, 29 o 28.
+# Recuerde O-19: cambie el mes solo con la base vacía (borre datos/asiscamp.db).
+# Los datos simulados son de enero de 2027: con otro mes la app parte sin reservas.
+MES_TEMPORADA = 1          # 1 = enero, 2 = febrero, ..., 12 = diciembre
+ANIO_TEMPORADA = 2027
 
-# n: cantidad de noches de la temporada (1 al 31 de enero de 2027).
-CANTIDAD_NOCHES = 31
+NOMBRES_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+                 "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def dias_del_mes(anio, mes):
+    """Cantidad de días de un mes (28, 29, 30 o 31).
+
+    Idea: (día 1 del mes siguiente) − (día 1 de este mes) = días del mes.
+    Así no hay que recordar cuáles meses tienen 30 o 31, ni los años bisiestos.
+    Recibe: el año y el mes (1 a 12). Devuelve: un número entero.
+    """
+    if mes == 12:
+        primero_siguiente = date(anio + 1, 1, 1)      # después de diciembre viene enero del otro año
+    else:
+        primero_siguiente = date(anio, mes + 1, 1)
+    return (primero_siguiente - date(anio, mes, 1)).days
+
+
+# Noche 1 = día 1 del mes elegido (regla provisoria de O-11).
+FECHA_INICIO = date(ANIO_TEMPORADA, MES_TEMPORADA, 1)
+
+# n: cantidad de noches de la temporada = días del mes elegido.
+CANTIDAD_NOCHES = dias_del_mes(ANIO_TEMPORADA, MES_TEMPORADA)
+
+# Nombre para mostrar, por ejemplo "enero de 2027".
+NOMBRE_TEMPORADA = NOMBRES_MESES[MES_TEMPORADA - 1] + " de " + str(ANIO_TEMPORADA)
 
 # Unidades arrendables (O-04): cada una es una fila de las matrices, en este orden.
 # La posición 0 de la lista es el sitio 1 de las fórmulas.

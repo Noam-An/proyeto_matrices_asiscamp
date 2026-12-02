@@ -609,7 +609,7 @@ c se calcula **una sola vez, al confirmar**: c = 1 si en la tabla existe **otra*
 
 ### 7.2. Numeración de noches (provisoria, O-11)
 
-Noche 1 = fecha de inicio de la temporada (en `configuracion.py`). La noche j corresponde a la fecha *inicio + (j − 1) días*. Una reserva con llegada a y k noches ocupa las noches a, …, a + k − 1; el cliente se va el día a + k (esa noche no se ocupa).
+Noche 1 = fecha de inicio de la temporada (en `configuracion.py`). La temporada es **un mes**: se elige con `MES_TEMPORADA` y `ANIO_TEMPORADA`, la noche 1 es el día 1 de ese mes y n se calcula con `dias_del_mes()` (31, 30, 29 o 28). Cambiar el mes solo con la base vacía (O-19); los datos simulados son de enero de 2027 y no se cargan con otro mes. La noche j corresponde a la fecha *inicio + (j − 1) días*. Una reserva con llegada a y k noches ocupa las noches a, …, a + k − 1; el cliente se va el día a + k (esa noche no se ocupa).
 
 ### 7.3. Indexación: fórmulas vs. NumPy
 
