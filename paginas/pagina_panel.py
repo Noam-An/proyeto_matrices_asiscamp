@@ -22,7 +22,6 @@ P = st.session_state["P"]
 s = configuracion.CANTIDAD_SITIOS
 n = configuracion.CANTIDAD_NOCHES
 
-st.caption("RESUMEN GENERAL")
 st.title("Panel principal")
 st.caption("Temporada del " + estado_app.texto_fecha(reservas.noche_a_fecha(1)) + " al "
            + estado_app.texto_fecha(reservas.noche_a_fecha(n)) + " · " + str(n) + " noches")
@@ -40,31 +39,58 @@ if len(lista) == 0:
 # ---------------------------------------------------------------------------
 # Indicadores de una noche j
 # ---------------------------------------------------------------------------
+# Opciones del selector: 0 = mes completo; 1, 2, ..., n = una noche.
+# El 0 no es una noche del modelo: solo indica "sumar todas las columnas".
+MES_COMPLETO = 0
+
+
+def etiqueta_opcion(opcion):
+    """Texto de cada opción del selector: "Mes completo (...)" o "Noche 8 · vie 08-01-2027"."""
+    if opcion == MES_COMPLETO:
+        return "Mes completo (" + configuracion.NOMBRE_TEMPORADA + ")"
+    return estado_app.etiqueta_noche(opcion)
+
+
 # Por defecto: la noche de hoy si cae dentro de la temporada; si no, la noche 1.
+# (La posición 0 de la lista es «Mes completo», por eso la noche k está en la posición k.)
 noche_hoy = reservas.fecha_a_noche(date.today())
 if noche_hoy >= 1 and noche_hoy <= n:
-    posicion_inicial = matrices.numero_a_indice(noche_hoy)
+    posicion_inicial = noche_hoy
 else:
-    posicion_inicial = 0
+    posicion_inicial = 1
 
 # format_func: se pasa el NOMBRE de la función, sin paréntesis; Streamlit la llama con cada
-# opción (1, 2, ..., n) para saber qué texto mostrar. Así la opción sigue siendo el número de noche.
-noche = st.selectbox("Noche que quiere revisar", options=list(range(1, n + 1)),
-                     index=posicion_inicial, format_func=estado_app.etiqueta_noche)
-
-j = matrices.numero_a_indice(noche)
-ocupadas = int(M[:, j].sum())          # Σ_i m_ij  (M[:, j] = columna j completa)
-retenidas = int(P[:, j].sum())         # Σ_i p_ij
-disponibles = s - ocupadas - retenidas
+# opción (0, 1, ..., n) para saber qué texto mostrar. Así la opción sigue siendo el número de noche.
+noche = st.selectbox("Noche que quiere revisar", options=list(range(0, n + 1)),
+                     index=posicion_inicial, format_func=etiqueta_opcion)
 
 columna1, columna2, columna3, columna4 = st.columns(4)
-columna1.metric("Unidades totales", s, border=True,
-                help="Sitios y quinchos (s). " + str(configuracion.TIPOS_SITIOS.count("Sitio")) + " sitios y "
-                     + str(configuracion.TIPOS_SITIOS.count("Quincho")) + " quinchos.")
-columna2.metric("Ocupadas (confirmadas)", ocupadas, border=True, help="Σᵢ m_ij en la noche elegida.")
-columna3.metric("Retenidas por pendientes", retenidas, border=True,
-                help="Σᵢ p_ij. Bloquean la unidad, pero no cuentan como ocupación ni como ingreso.")
-columna4.metric("Disponibles", disponibles, border=True, help="s − Σᵢ m_ij − Σᵢ p_ij")
+if noche == MES_COMPLETO:
+    # Mes completo: se suman TODAS las celdas. Cada celda es una unidad en una noche
+    # ("noche-unidad"), por eso el total es s × n y no s.
+    ocupadas = int(M.sum())            # Σ_i Σ_j m_ij
+    retenidas = int(P.sum())           # Σ_i Σ_j p_ij
+    disponibles = s * n - ocupadas - retenidas
+    columna1.metric("Noches-unidad totales", s * n, border=True,
+                    help="s × n = " + str(s) + " unidades × " + str(n) + " noches.")
+    columna2.metric("Noches-unidad ocupadas", ocupadas, border=True,
+                    help="Σᵢ Σⱼ m_ij: celdas con 1 en M. Dividido por s × n da la ocupación de la temporada.")
+    columna3.metric("Noches-unidad retenidas", retenidas, border=True,
+                    help="Σᵢ Σⱼ p_ij: celdas con 1 en P. No cuentan como ocupación ni como ingreso.")
+    columna4.metric("Noches-unidad disponibles", disponibles, border=True,
+                    help="s × n − Σᵢ Σⱼ m_ij − Σᵢ Σⱼ p_ij")
+else:
+    j = matrices.numero_a_indice(noche)
+    ocupadas = int(M[:, j].sum())          # Σ_i m_ij  (M[:, j] = columna j completa)
+    retenidas = int(P[:, j].sum())         # Σ_i p_ij
+    disponibles = s - ocupadas - retenidas
+    columna1.metric("Unidades totales", s, border=True,
+                    help="Sitios y quinchos (s). " + str(configuracion.TIPOS_SITIOS.count("Sitio")) + " sitios y "
+                         + str(configuracion.TIPOS_SITIOS.count("Quincho")) + " quinchos.")
+    columna2.metric("Ocupadas (confirmadas)", ocupadas, border=True, help="Σᵢ m_ij en la noche elegida.")
+    columna3.metric("Retenidas por pendientes", retenidas, border=True,
+                    help="Σᵢ p_ij. Bloquean la unidad, pero no cuentan como ocupación ni como ingreso.")
+    columna4.metric("Disponibles", disponibles, border=True, help="s − Σᵢ m_ij − Σᵢ p_ij")
 
 # ---------------------------------------------------------------------------
 # Indicadores de la temporada

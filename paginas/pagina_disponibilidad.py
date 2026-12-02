@@ -102,8 +102,6 @@ def colorear(tabla_a_pintar):
 
 with st.container(border=True):
     st.subheader("Calendario de disponibilidad (M y P)")
-    st.caption("Combina dos matrices del modelo: rojo = M (confirmadas), amarillo = P (pendientes). "
-               "Las matrices con 0 y 1 están en la página Modelo matemático.")
     st.caption("Cada celda ocupada muestra el N° de la reserva. Si no se ven todas las noches, deslice la tabla hacia el lado.")
     # st.table dibuja una tabla fija (HTML) que respeta los colores de Styler.
     # Styler.apply: se pasa el nombre de la función (colorear), sin paréntesis; pandas la llama

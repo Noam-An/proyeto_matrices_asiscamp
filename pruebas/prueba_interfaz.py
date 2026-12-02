@@ -123,7 +123,17 @@ def prueba_panel_muestra_indicadores_del_modelo():
     # Noche 1: 6 confirmadas, 0 pendientes, 4 disponibles (s = 10).
     assert metrica(at, "Ocupadas (confirmadas)") == "6"
     assert metrica(at, "Disponibles") == "4"
-    print("OK  panel: I = $2.610.000 y 44,2 % (iguales al modelo)")
+
+    # Mes completo: suma todas las celdas (noches-unidad). Ocupadas / (s × n) = ocupación de la temporada.
+    at.selectbox[0].set_value(0).run()
+    s = configuracion.CANTIDAD_SITIOS
+    n = configuracion.CANTIDAD_NOCHES
+    assert metrica(at, "Noches-unidad totales") == str(s * n) == "310"
+    assert metrica(at, "Noches-unidad ocupadas") == str(int(M.sum()))
+    assert metrica(at, "Noches-unidad retenidas") == str(int(P.sum()))
+    assert int(M.sum()) + int(P.sum()) + int(metrica(at, "Noches-unidad disponibles")) == s * n
+    assert abs(M.sum() / (s * n) - indicadores.ocupacion_temporada(M)) < 1e-9
+    print("OK  panel: I = $2.610.000 y 44,2 % (iguales al modelo); «Mes completo» suma noches-unidad")
 
 
 def prueba_reportes_sin_datos():

@@ -422,6 +422,8 @@ Aplicado en la Fase 4 (`clientes.normalizar_telefono`). No cambia el modelo: x s
 
 **Problema:** el panel muestra indicadores que no aparecen en las Etapas 1 y 2: unidades ocupadas, retenidas y disponibles en una noche j (Σᵢ m_ij, Σᵢ p_ij y s − Σᵢ m_ij − Σᵢ p_ij), conteos de reservas y porcentaje de ocupación de la temporada (promedio de todos los valores de M, igual al promedio de o(j)). Son derivados directos de M, P y del registro, pero no están documentados. "Unidades disponibles" además supone m_ij + p_ij ≤ 1 (ver O-08).
 
+Además, el selector del panel tiene la opción «Mes completo», que muestra **noches-unidad** (una unidad en una noche = una celda): totales s × n, ocupadas Σᵢ Σⱼ m_ij, retenidas Σᵢ Σⱼ p_ij y disponibles s × n − Σ m − Σ p. Ocupadas / (s × n) es el mismo porcentaje de ocupación de la temporada.
+
 **Propuesta (no aplicada en el documento):** agregarlos a la Etapa 3 como indicadores derivados, sin cambiar las fórmulas existentes.
 
 **Estado:** Pendiente de revisión.
