@@ -74,6 +74,7 @@ def prueba_validaciones():
     base_nueva()
     casos = [
         ("",    "912345678", 1,  date(2027, 1, 5),   2, "confirmada", "nombre"),
+        ("A" * 61, "912345678", 1, date(2027, 1, 5), 2, "confirmada", "máximo 60 caracteres"),
         ("Ana", "123",       1,  date(2027, 1, 5),   2, "confirmada", "teléfono"),
         ("Ana", "912345678", 11, date(2027, 1, 5),   2, "confirmada", "unidad"),
         ("Ana", "912345678", 1,  date(2027, 1, 5),   0, "confirmada", "noches"),
@@ -90,6 +91,9 @@ def prueba_validaciones():
 
     # Caso límite válido: termina justo la última noche (a + k − 1 = 31).
     exito, mensajes, id_reserva = crear("Ana", "912345678", 1, date(2027, 1, 30), 2, "confirmada")
+    assert exito
+    # Caso límite válido: nombre de 60 caracteres justos.
+    exito, mensajes, id_reserva = crear("B" * 60, "912345678", 2, date(2027, 1, 5), 1, "pendiente")
     assert exito
     print("OK  validaciones: datos inválidos y fuera de temporada se rechazan sin guardar")
 

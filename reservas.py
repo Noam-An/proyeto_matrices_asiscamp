@@ -139,8 +139,11 @@ def validar_datos(nombre, telefono, sitio, fecha_llegada, noches, estado):
     s = configuracion.CANTIDAD_SITIOS
     n = configuracion.CANTIDAD_NOCHES
 
+    largo_maximo = configuracion.LARGO_MAXIMO_NOMBRE
     if nombre.strip() == "":
         errores.append("Ingrese el nombre del cliente.")
+    elif len(nombre.strip()) > largo_maximo:
+        errores.append("El nombre del cliente puede tener como máximo " + str(largo_maximo) + " caracteres.")
 
     if clientes.normalizar_telefono(telefono) is None:
         errores.append("El teléfono debe tener 9 dígitos, por ejemplo 912345678 o +56 9 1234 5678.")

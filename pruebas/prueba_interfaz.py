@@ -180,7 +180,18 @@ def prueba_registrar_y_conflicto_desde_la_interfaz():
     assert len(at.session_state["reservas"]) == 37
     assert at.session_state["reservas"][-1]["tipo_cliente"] == 1          # Camila ya tenía confirmadas
 
+    # Después de guardar, el formulario queda limpio (no arrastra la reserva anterior).
+    assert at.text_input[0].value == "" and at.text_input[1].value == ""
+    assert at.selectbox[0].value == 1 and at.number_input[0].value == 1
+    assert at.radio[0].value == "pendiente"
+
     # Misma unidad y noches: la vista previa y el botón informan el conflicto; no se guarda.
+    at.text_input[0].input("Camila Rojas Fuentes")
+    at.text_input[1].input("+56 9 1234 5601")
+    at.selectbox[0].set_value(5)
+    at.date_input[0].set_value(date(2027, 1, 22))
+    at.number_input[0].set_value(2)
+    at.run()
     boton(at, "Guardar reserva").click().run()
     errores = " ".join(textos(at.error))
     assert "Conflicto" in errores and "noche 22 (22-01-2027)" in errores

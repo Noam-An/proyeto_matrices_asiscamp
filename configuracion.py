@@ -36,5 +36,9 @@ for numero_noche in range(1, CANTIDAD_NOCHES + 1):
     else:
         FACTORES.append(1)
 
+# Largo máximo del nombre del cliente (en caracteres). Evita nombres exagerados
+# que rompen las tablas y el resumen. Se valida en reservas.validar_datos.
+LARGO_MAXIMO_NOMBRE = 60
+
 # Archivo de la base de datos (no se sube a GitHub).
 RUTA_BASE_DATOS = "datos/asiscamp.db"
